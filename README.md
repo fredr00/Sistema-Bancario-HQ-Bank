@@ -1,6 +1,6 @@
 # Sistema-Bancario-HQ-Bank
 Aplicación de gestión bancaria
-
+-Este sistema es una aplicacion para haccer las operaciones bancarias mucho mas faciles y rapidas para los clientes y administradores.
 
 # CRUD Application - Python + Bootstrap
 Sistema CRUD completo para gestionar servicios y transacciones 
@@ -8,8 +8,8 @@ de un sistema Bancario con FLASK (python) como el
 Backend y Bootstrap+ JS en el frontend
 
 # Funcionalidades
-- 
-
+- Acceso: Registro de usuarios y inicio de sesion.
+- Operaciones: Realizar tranferencias 
 
 # Tecnología utilizada
 - Backend: Python 3.8+, Flask
