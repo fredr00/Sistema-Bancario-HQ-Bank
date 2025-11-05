@@ -2,7 +2,7 @@ from flask import Flask
 from app.config import Config
 
 def create_app(config_class=Config):
-    app = Flask(_name_)
+    app = Flask(__name__)
     app.config.from_object(config_class)
 
     # Registrar las rutas
