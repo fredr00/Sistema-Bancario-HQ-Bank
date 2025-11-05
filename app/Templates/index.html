@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{# Plantilla del archivo base.html #}
+
+{% block title %} Inicio - Banco {% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1>Bienvenido Banco</h1>
+  <p>Descubre nuestras ofertas especiales.</p>
+
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card">
+        <img src="../../../app/static/images/coffee1.jpg" class="card-img-top" alt="Café 1">
+        <div class="card-body">
+          <h5 class="card-title">Banco</h5>
+          <p class="card-text">Nosostros te tenemos tu dinero.</p>
+          <a href="/products/espresso" class="btn btn-primary">Ver Producto</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
