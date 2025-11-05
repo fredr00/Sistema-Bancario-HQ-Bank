@@ -12,3 +12,8 @@ def index():
 def servicios():
     """Ruta de servicios"""
     return render_template('Servicios.html', title='Servicios')
+
+@bp.route('/registrar_clientes')
+def registrar_clientes():
+    """Ruta para registrar clientes"""
+    return render_template('Modules/Registro_Clientes/Registrar_Clientes.html', title='Registrar Clientes')
