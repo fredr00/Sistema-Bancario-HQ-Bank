@@ -1,1 +1,81 @@
-<!-- base-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>base</title>
+
+    <!-- Enlaces a archivos CSS comunes -->
+    <link rel="stylesheet" href="../../../app/static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../../app/static/css/sidebar.css">
+</head>
+<body>
+    <header>
+  <body>
+    <nav id="sidebarMenu" class="d-flex flex-column">
+      <!-- Menú de navegación -->
+      <div class="sidebar-header">
+        <!-- Clase para el icono bi bi-house -->
+        <h3><i class="bi bi-cup"></i> Banco</h3>
+      </div>
+
+      <ul class="nav flex-column px-3 flex-grow-1">
+        <li class="nav-item">
+          <a class="nav-link active" href="/home">
+            <i class="bi bi-house"></i> Inicio
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/products">
+            <i class="bi bi-box"></i> Productos
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">
+            <i class="bi bi-info-circle"></i> Ventas
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">
+            <i class="bi bi-tags"></i> Categorías
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/services">
+            <i class="bi bi-people"></i> Empleados
+          </a>
+        </li>
+      </ul>
+
+      <!-- Perfil del usuario -->
+      <div class="user-profile">
+        <h5><i class="bi bi-person"></i> Usuario</h5>
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a class="nav-link" href="/profile">
+              <i class="bi bi-person-circle"></i> Mi Perfil
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/settings">
+              <i class="bi bi-gear"></i> Configuración
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/logout">
+              <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </body>
+</header>
+
+    <main>
+        <!-- Contenido principal -->
+    </main>
+
+    <footer></footer>
+</body>
+</html>
