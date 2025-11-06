@@ -12,3 +12,9 @@ def index():
 def servicios():
     """Ruta de servicios"""
     return render_template('Servicios.html', title='Servicios')
+
+
+@bp.route('/vista_operaciones')
+def vista_operaciones():
+    """Ruta de vista_operaciones"""
+    return render_template('modules/gestion_operaciones/vista_operaciones.html', title='Operaciones')
