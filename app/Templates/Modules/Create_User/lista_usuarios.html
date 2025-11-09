@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuarios</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="{{ url_for('static', filename='css/bootstrao.min.css') }}" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lista_usuarios.css') }}">
+    </head>
+    <body>
+
+    <div class="container-fluid table-container">
+    <h2>Lista de Usuarios</h2>
+    <table class="table table-hover align-middle">
+        <thead class="table-header-custom">
+        <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>Documento</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Fecha Registro</th>
+            <th>Rol</th>
+            <th>Usuario</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <th scope="row">1</th>
+            <td>Edenilson</td>
+            <td>Martinez</td>
+            <td>12345678-9</td>
+            <td>Martines@example.com</td>
+            <td>7890-1234</td>
+            <td>Col. Centro, San Salvador</td>
+            <td>2025-11-08</td>
+            <td>Cliente</td>
+            <td>juanp</td>
+            <td><span class="badge bg-success">Activo</span></td>
+            <td>
+            <div class="acciones">
+                <button class="btn-accion btn-editar" title="Editar">
+                <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="btn-accion btn-ver" title="Ver">
+                <i class="bi bi-eye"></i>
+                </button>
+                <button class="btn-accion btn-desactivar" title="Desactivar">
+                <i class="bi bi-person-x"></i>
+                </button>
+            </div>
+            </td>
+        </tr>
+
+        <tr>
+            <th scope="row">2</th>
+            <td>Lesly</td>
+            <td>Ramírez Torres</td>
+            <td>98765432-1</td>
+            <td>lely@example.com</td>
+            <td>6543-9876</td>
+            <td>Santa Tecla, La Libertad</td>
+            <td>2025-11-05</td>
+            <td>Administrador</td>
+            <td>anar</td>
+            <td><span class="badge bg-secondary">Inactivo</span></td>
+            <td>
+            <div class="acciones">
+                <button class="btn-accion btn-editar" title="Editar">
+                <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="btn-accion btn-ver" title="Ver">
+                <i class="bi bi-eye"></i>
+                </button>
+                <button class="btn-accion btn-desactivar" title="Desactivar">
+                <i class="bi bi-person-x"></i>
+                </button>
+            </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+
+</body>
+</html>
