@@ -17,35 +17,6 @@
 </head>
 <body>
 
-<<<<<<< HEAD
-      <ul class="nav flex-column px-3 flex-grow-1">
-        <li class="nav-item">
-          <a class="nav-link active" href="/registrar">
-            <i class="bi bi-house"></i> Inicio
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/products">
-            <i class="bi bi-box"></i> Productos
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/about">
-            <i class="bi bi-info-circle"></i> Ventas
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/contact">
-            <i class="bi bi-tags"></i> Categorías
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/services">
-            <i class="bi bi-people"></i> Empleados
-          </a>
-        </li>
-      </ul>
-=======
 <header class="site-header">
 <!-- Fila superior -->
 <div class="top-row d-flex align-items-center justify-content-between">
@@ -55,7 +26,6 @@
       <img src="{{ url_for('static', filename='img/LogoNavbar.png') }}" alt="logo" class="rounded-circle" width="40" height="40">
     <span class="d-none d-sm-inline fw-semibold">High Quality Bank</span>
     </div>
->>>>>>> origin/base
 
     <!-- Buscador -->
     <div class="flex-grow-1 px-3 d-flex justify-content-center">
@@ -73,7 +43,7 @@
     <!-- Sign in / Register -->
     <div class="d-flex align-items-center gap-2">
     <button class="btn btn-sign">Iniciar sesión<i class="bi bi-arrow-right-short"></i></button>
-    <button class="btn btn-register">Registrarse</button>
+    <a href="/registrar_usuario"><button class="btn btn-register">Registrarse</button></a>
     </div>
 </div>
 
