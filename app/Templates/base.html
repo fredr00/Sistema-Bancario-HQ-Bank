@@ -1,24 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>base</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Navbar</title>
 
-    <!-- Enlaces a archivos CSS comunes -->
-    <link rel="stylesheet" href="../../../app/static/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../../app/static/css/sidebar.css">
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/footer.css') }}">
+
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
 </head>
 <body>
-    <header>
-  <body>
-    <nav id="sidebarMenu" class="d-flex flex-column">
-      <!-- Menú de navegación -->
-      <div class="sidebar-header">
-        <!-- Clase para el icono bi bi-house -->
-        <h3><i class="bi bi-cup"></i> Banco</h3>
-      </div>
 
+<<<<<<< HEAD
       <ul class="nav flex-column px-3 flex-grow-1">
         <li class="nav-item">
           <a class="nav-link active" href="/registrar">
@@ -46,37 +45,68 @@
           </a>
         </li>
       </ul>
+=======
+<header class="site-header">
+<!-- Fila superior -->
+<div class="top-row d-flex align-items-center justify-content-between">
+    
+    <!-- Logo -->
+    <div class="d-flex align-items-center gap-2">
+      <img src="{{ url_for('static', filename='img/LogoNavbar.png') }}" alt="logo" class="rounded-circle" width="40" height="40">
+    <span class="d-none d-sm-inline fw-semibold">High Quality Bank</span>
+    </div>
+>>>>>>> origin/base
 
-      <!-- Perfil del usuario -->
-      <div class="user-profile">
-        <h5><i class="bi bi-person"></i> Usuario</h5>
-        <ul class="nav flex-column">
-          <li class="nav-item">
-            <a class="nav-link" href="/profile">
-              <i class="bi bi-person-circle"></i> Mi Perfil
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/settings">
-              <i class="bi bi-gear"></i> Configuración
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="/logout">
-              <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
-            </a>
-          </li>
-        </ul>
-      </div>
+    <!-- Buscador -->
+    <div class="flex-grow-1 px-3 d-flex justify-content-center">
+    <form class="w-100 search-col" role="search">
+        <div class="input-group search-input">
+        <span class="input-group-text bg-transparent border-0 px-3">
+            <i class="bi bi-search"></i>
+        </span>
+        <input class="form-control border-0" type="search" placeholder="Buscar" aria-label="Buscar">
+        <button class="btn bg-transparent border-0 px-3" type="submit">Buscar</button>
+        </div>
+    </form>
+    </div>
+
+    <!-- Sign in / Register -->
+    <div class="d-flex align-items-center gap-2">
+    <button class="btn btn-sign">Iniciar sesión<i class="bi bi-arrow-right-short"></i></button>
+    <button class="btn btn-register">Registrarse</button>
+    </div>
+</div>
+
+<!-- Fila inferior -->
+<div class="bottom-row d-flex align-items-center justify-content-between">
+
+    <!-- Menú -->
+    <nav class="d-flex align-items-center gap-2">
+    <a class="nav-link-custom" href="#">Clientes</a>
+    <a class="nav-link-custom" href="#">Cuentas </a>
+    <a class="nav-link-custom" href="#">Operaciones</a>
+    <a class="nav-link-custom" href="#">...</a>
+    <a class="nav-link-custom" href="#">....</a>
     </nav>
-  </body>
+
+</div>
 </header>
 
     <main>
+<<<<<<< HEAD
         <!-- Contenido principal -->
         {% block content %}{% endblock %}
     </main>
+=======
+    <!-- Contenido principal -->
+    {% block content %}{% endblock %}
+</main>
 
-    <footer></footer>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Footer -->
+{% include 'footer.html' %}
+>>>>>>> origin/base
+
 </body>
 </html>
