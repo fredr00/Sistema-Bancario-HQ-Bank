@@ -1,12 +1,8 @@
 from flask import Flask
-from app.config import Config
 
-def create_app(config_class=Config):
-    app = Flask(__name__)
-    app.config.from_object(config_class)
+# Inicializamos la app
+app = Flask(__name__)
 
-    # Registrar las rutas
-    from app import routes
-    app.register_blueprint(routes.bp)
-
-    return app
+# Importamos y registramos el Blueprint principal
+from app.routes import bp as main_bp
+app.register_blueprint(main_bp)

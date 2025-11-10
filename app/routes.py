@@ -14,8 +14,20 @@ def servicios():
     """Ruta de servicios"""
     return render_template('Servicios.html', title='Servicios')
 
+<<<<<<< HEAD
 
 @bp.route('/gestion_cuentas')
 def gestion_cuentas():
     """Ruta de gestión de cuentas"""
     return render_template('modules/gestion_cuentas.html', title='Gestión de Cuentas')
+=======
+@bp.route('/registrar_usuario')
+def registrar_usuario():
+    """Ruta para el formulario de registro"""
+    return render_template('Modules/Create_User/registrar_User.html', title='Registrar Usuario')
+
+@bp.route('/vista_operaciones')
+def vista_operaciones():
+    """Ruta de vista_operaciones"""
+    return render_template('modules/gestion_operaciones/vista_operaciones.html', title='Operaciones')
+>>>>>>> origin/base
