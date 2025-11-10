@@ -1,0 +1,149 @@
+/* general */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f5f5;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+/* tarjeta principal */
+.card-login {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 40px 35px;
+  box-shadow: 0 12px 36px rgba(11, 22, 38, 0.08);
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+}
+
+/* icono superior */
+.icono-login {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.icono-login i {
+  font-size: 72px;
+  color: #D4AF37;
+}
+
+/* título */
+.titulo {
+  text-align: center;
+  font-weight: 600;
+  font-size: 26px;
+  margin-bottom: 25px;
+  color: #111827;
+}
+
+/* etiquetas */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* inputs */
+.form-control {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  padding: 12px;
+  font-size: 15px;
+  background: #F8FAFC;
+  color: #111827;
+  transition: all 0.12s ease;
+}
+
+.form-control:focus {
+  border-color: rgba(212, 175, 55, 0.9);
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.10);
+  outline: none;
+}
+
+/* campo con icono de ojo */
+.campo-password {
+  position: relative;
+}
+
+.ver-password {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6B7280;
+  font-size: 18px;
+  transition: color 0.12s ease;
+}
+
+.ver-password:hover {
+  color: #D4AF37;
+}
+
+/* botón de inicio */
+.btn-guardar {
+  background: #D4AF37;
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+  width: 100%;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(212, 175, 55, 0.16);
+  transition: transform 0.08s ease, background 0.12s ease;
+  margin-top: 18px;
+}
+
+.btn-guardar:hover {
+  background: #B38E2E;
+  transform: translateY(-1px);
+}
+
+/* botón regresar */
+.btn-regresar {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  color: #1E3A8A;
+  font-size: 22px;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.btn-regresar:hover {
+  color: #274EA3;
+}
+
+/* enlace de recuperación */
+.recuperar-password {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  color: #1E3A8A;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.12s ease;
+}
+
+.recuperar-password:hover {
+  color: #274EA3;
+}
