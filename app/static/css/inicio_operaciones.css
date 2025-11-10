@@ -45,19 +45,6 @@ body {
 }
 
 
-.btn-operacion {
-  flex: 1 1 45%; 
-  min-width: 300px; 
-  max-width: 450px; 
-  padding: 20px 0;
-  font-weight: 900;
-  border: none;
-  border-radius: 12px;
-  font-size: 1.2rem;
-  transition: all 0.3s ease;
-  color: #fff;
-  cursor: pointer;
-}
 
 
 .btn-dorado {
@@ -69,9 +56,39 @@ body {
 }
 
 
-.btn-operacion:hover {
+/* Modifica el selector para que incluya A (enlaces) y BUTTONs */
+.btn-operacion, a.btn-operacion {
+  flex: 1 1 45%; 
+  min-width: 300px; 
+  max-width: 450px; 
+  padding: 20px 0;
+  font-weight: 900;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  color: #fff;
+  cursor: pointer;
+  /* IMPORTANTE para el enlace: haz que se comporte como un bloque */
+  display: block; 
+  text-decoration: none; /* Quita el subrayado de los enlaces */
+}
+
+
+.btn-operacion:hover, a.btn-operacion:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+
+
+/* También revisa la media query si aplica a .btn-operacion */
+@media (max-width: 768px) {
+  .btn-operacion, a.btn-operacion {
+    flex: 1 1 100%; 
+    min-width: unset;
+    max-width: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -81,3 +98,4 @@ body {
     max-width: none;
   }
 }
+
