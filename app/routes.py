@@ -27,3 +27,15 @@ def vista_operaciones():
 def vista_clientes():
     """Ruta de vista_clientes"""
     return render_template('Modules/Registro_Clientes/Registrar_Clientes.html', title='Clientes')
+
+@bp.route('/editar_clientes')
+def editar_clientes():
+    """Ruta de editar_clientes"""
+    return render_template('Modules/Registro_Clientes/Editar_Clientes.html', title='Clientes')
+
+@bp.route('/tabla_clientes')
+def tabla_clientes():
+    """Ruta de tabla_clientes"""
+    return render_template('Modules/Registro_Clientes/Tabla_Clientes.html', title='Clientes')
+
+
