@@ -27,3 +27,8 @@ def vista_operaciones():
 def lista_usuarios():
     """Ruta para la lista de usuarios"""
     return render_template('Modules/Create_User/lista_usuarios.html', title='Lista de Usuarios')
+
+@bp.route('/Editar_usuario')
+def editar_usuario():
+    """Ruta para editar usuario"""
+    return render_template('Modules/Create_User/Editar_usuario.html', title='Editar Usuario')
