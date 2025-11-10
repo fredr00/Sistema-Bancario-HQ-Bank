@@ -22,3 +22,8 @@ def registrar_usuario():
 def vista_operaciones():
     """Ruta de vista_operaciones"""
     return render_template('modules/gestion_operaciones/vista_operaciones.html', title='Operaciones')
+
+@bp.route('/vista_clientes')
+def vista_clientes():
+    """Ruta de vista_clientes"""
+    return render_template('Modules/Registro_Clientes/Registrar_Clientes.html', title='Clientes')
