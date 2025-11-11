@@ -31,7 +31,7 @@ table {
     white-space: nowrap;
 }
 
-/* ✅ Encabezado personalizado */
+
 .table-header-custom {
     background-color: #111827 !important;
     color: #F7FAEF !important;
@@ -65,7 +65,7 @@ table {
     transform: scale(1.1);
 }
 
-/* 🎨 Colores de botones */
+
 .btn-editar {
     background-color: #16A34A;
 }
@@ -79,7 +79,7 @@ table {
     background-color: #DC2626;
 }
 
-/* 🏷️ Estado visual */
+
 .badge {
     font-size: 0.8rem;
     padding: 6px 10px;

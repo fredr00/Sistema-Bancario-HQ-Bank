@@ -30,13 +30,13 @@ table {
   white-space: nowrap;
 }
 
-/* Encabezado personalizado */
+
 .table-header-custom {
   background-color: #111827 !important;
   color: #F7FAEF !important;
 }
 
-/* Acciones */
+
 .acciones {
   display: flex;
   justify-content: center;
@@ -79,7 +79,7 @@ table {
 }
 
 
-/* 🔥 Forzar fondo negro en encabezado */
+
 table.table.table-hover thead.table-header-custom tr th {
   background-color: #000000 !important;
   color: #ffffff !important;
