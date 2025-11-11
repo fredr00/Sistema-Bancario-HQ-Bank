@@ -205,11 +205,11 @@ body {
   box-shadow: 0 8px 28px rgba(212,175,55,0.16);
 }
 
-/* Ajuste de separación entre campos */
+
 .seccion {
   display: flex;
   flex-direction: column;
-  gap: 20px; /* ← antes estaba 12px o 14px */
+  gap: 20px; 
   margin-top: 10px;
   margin-bottom: 20px;
   padding-top: 8px;

@@ -162,5 +162,5 @@ body {
 .seccion {
   display: flex;
   flex-direction: column;
-  gap: 16px; /* Espacio entre campos */
+  gap: 16px; 
 }
