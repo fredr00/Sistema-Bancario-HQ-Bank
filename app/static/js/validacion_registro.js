@@ -90,7 +90,7 @@ $(document).ready(function () {
             }
         });
 
-        // 🟡 ALERTAS según el tipo de error
+        // ALERTAS según el tipo de error
         if (vacios > 0 && errores === 0) {
             mostrarAlerta(
                 "advertencia",
@@ -118,7 +118,7 @@ $(document).ready(function () {
         }
     });
 
-    // 🔹 Limpia visual al escribir
+    // Limpia visual al escribir
     $("#formRegistro input").on("input", function () {
         $(this).css("outline", "none").css("box-shadow", "none");
         $(this).siblings("i").removeClass("bi-exclamation-circle bi-check2-circle").css("color", "");
