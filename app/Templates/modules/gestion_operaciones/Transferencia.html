@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transferencia</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Tu CSS con el estilo dorado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Operaciones/Transferencia.css') }}">
+</head>
+
+<body>
+
+<div class="contenedor-central">
+    <form class="form-usuario">
+
+        <button type="button" class="btn-volver">
+            <i class="bi bi-arrow-left"></i> Volver
+        </button>
+
+        <div class="icono-transferencia" aria-hidden="true">
+            <i class="bi bi-send-check"></i>
+        </div>
+
+        <h2 class="titulo">Transferencia Bancaria</h2>
+
+        <div class="seccion">
+            <div class="seccion-header">
+                <h3 class="seccion-titulo">Datos de la transferencia</h3>
+            </div>
+
+            <div class="input-icon float-label">
+                <i class="bi bi-wallet2"></i>
+                <input type="text" id="cuenta_origen" placeholder=" " required>
+                <label for="cuenta_origen">Cuenta de origen</label>
+            </div>
+
+            <div class="input-icon float-label">
+                <i class="bi bi-person-fill"></i>
+                <input type="text" id="beneficiario_nombre" placeholder=" " required>
+                <label for="beneficiario_nombre">Nombre del beneficiario</label>
+            </div>
+
+            <div class="input-icon float-label">
+                <i class="bi bi-credit-card"></i>
+                <input type="text" id="beneficiario_cuenta" placeholder=" " required>
+                <label for="beneficiario_cuenta">Cuenta del beneficiario</label>
+            </div>
+
+            <div class="input-icon float-label">
+                <i class="bi bi-bank"></i>
+                <select id="beneficiario_banco" required>
+                    <option value="" disabled selected hidden></option>
+                    <option value="Agrícola">Banco Agrícola</option>
+                    <option value="Cuscatlan">Banco Cuscatlán</option>
+                    <option value="Davivienda">Davivienda</option>
+                </select>
+                <label for="beneficiario_banco">Banco del beneficiario</label>
+            </div>
+
+            <div class="input-icon float-label">
+                <i class="bi bi-currency-dollar"></i>
+                <input type="number" id="monto_transferencia" placeholder=" " step="0.01" required>
+                <label for="monto_transferencia">Monto</label>
+            </div>
+
+            <div class="input-icon float-label">
+                <i class="bi bi-cash-coin"></i>
+                <select id="moneda_transferencia" required>
+                    <option value="" disabled selected hidden></option>
+                    <option value="USD">USD - Dólar</option>
+                    <option value="EUR">EUR - Euro</option>
+                </select>
+                <label for="moneda_transferencia">Moneda *</label>
+            </div>
+
+        </div>
+
+        <!-- Botón enviar -->
+        <div class="boton-centrado">
+            <button class="btnguardar" type="submit">
+                Realizar Transferencia
+            </button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

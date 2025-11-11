@@ -104,3 +104,28 @@ def editar_retiro(id):
                            title=f'Editar Retiro #{id}',
                            retiro_id=id)
 
+
+
+
+
+
+
+@bp.route('/transferencia')
+def transferencia():
+    return render_template('modules/gestion_operaciones/Transferencia.html', title='Administracion')
+
+
+@bp.route('/tabla_transferencia')
+def tabla_transferencia():
+    return render_template('modules/gestion_operaciones/Tabla_Transferencia.html', title='Administracion')
+
+
+@bp.route('/editar_transferencia/<int:id>')
+def editar_transferencia(id):
+    """Ruta para editar un depósito específico, acepta el ID."""
+    
+
+    return render_template('modules/gestion_operaciones/Editar_Transferencia.html', 
+                           title=f'Editar Transferencia #{id}',
+                           transferencia_id=id)
+

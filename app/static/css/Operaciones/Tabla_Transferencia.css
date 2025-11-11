@@ -1,0 +1,85 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8f9fa;
+  padding: 30px;
+}
+
+.table-container {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow-x: auto;
+  max-width: 95vw;
+  margin: 0 auto;
+}
+
+h2 {
+  font-weight: 600;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+table {
+  min-width: 1100px;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ✅ Encabezado con color personalizado */
+.table-header-custom {
+  background-color: #111827 !important;
+  color: #F7FAEF !important;
+}
+
+.table-header-custom th {
+  background-color: #111827 !important;
+  color: #F7FAEF !important;
+}
+
+/* ✅ Botones de acción */
+.acciones {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-accion {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #fff;
+  border: none;
+}
+
+.btn-editar {
+  background-color: #16A34A;
+}
+
+.btn-ver {
+  background-color: #FACC15;
+  color: #000;
+}
+
+.btn-desactivar {
+  background-color: #DC2626;
+}
+
+.btn-accion:hover {
+  opacity: 0.8;
+}
+
+/* ✅ Estado */
+.badge {
+  font-size: 0.8rem;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
