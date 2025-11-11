@@ -76,7 +76,31 @@ def editar_prestamo(id):
 
     return render_template('modules/gestion_operaciones/Editar_Prestamo.html', 
                            title=f'Editar Prestamo #{id}',
-                           deposito_id=id)
+                           prestamo_id=id)
 
 
+
+
+
+
+
+
+@bp.route('/retiro')
+def retiro():
+    return render_template('modules/gestion_operaciones/Retiro.html', title='Administracion')
+
+
+@bp.route('/tabla_retiro')
+def tabla_retiro():
+    return render_template('modules/gestion_operaciones/Tabla_Retiro.html', title='Administracion')
+
+
+@bp.route('/editar_retiro/<int:id>')
+def editar_retiro(id):
+    """Ruta para editar un depósito específico, acepta el ID."""
+    
+
+    return render_template('modules/gestion_operaciones/Editar_Retiro.html', 
+                           title=f'Editar Retiro #{id}',
+                           retiro_id=id)
 
