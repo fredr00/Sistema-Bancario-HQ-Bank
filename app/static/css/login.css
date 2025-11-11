@@ -16,6 +16,24 @@ body {
   align-items: center;
   justify-content: center;
   padding: 25px;
+  position: relative;
+}
+
+/* botón regresar */
+.btn-regresar {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  color: #1E3A8A;
+  font-size: 22px;
+  text-decoration: none;
+  z-index: 1000;
+  transition: color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-regresar:hover {
+  color: #274EA3;
+  transform: translateX(-2px);
 }
 
 /* tarjeta principal */
@@ -26,7 +44,6 @@ body {
   box-shadow: 0 12px 36px rgba(11, 22, 38, 0.08);
   width: 100%;
   max-width: 400px;
-  position: relative;
 }
 
 /* icono superior */
@@ -82,7 +99,7 @@ label {
 
 .ver-password {
   position: absolute;
-  right: 10px;
+  right: 12px;
   top: 50%;
   transform: translateY(-50%);
   background: none;
@@ -90,11 +107,12 @@ label {
   cursor: pointer;
   color: #6B7280;
   font-size: 18px;
-  transition: color 0.12s ease;
+  transition: color 0.12s ease, transform 0.1s ease;
 }
 
 .ver-password:hover {
   color: #D4AF37;
+  transform: translateY(-50%) scale(1.1);
 }
 
 /* botón de inicio */
@@ -118,21 +136,6 @@ label {
   transform: translateY(-1px);
 }
 
-/* botón regresar */
-.btn-regresar {
-  position: absolute;
-  top: 25px;
-  left: 25px;
-  color: #1E3A8A;
-  font-size: 22px;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.btn-regresar:hover {
-  color: #274EA3;
-}
-
 /* enlace de recuperación */
 .recuperar-password {
   display: block;
@@ -146,4 +149,15 @@ label {
 
 .recuperar-password:hover {
   color: #274EA3;
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.logo-login {
+  width: 80px;
+  height: auto;
+  border-radius: 50%;
 }
