@@ -53,6 +53,7 @@ $(document).ready(function () {
                 });
                 icono.removeClass().addClass("bi bi-exclamation-circle").css("color", "#DC2626");
                 if (mensaje)
+                    // CORRECCIÓN APLICADA: Se usaron acentos graves (`) para el template string
                     input.parent().after(
                         `<p class="mensaje-error" style="color:#DC2626;font-size:0.85em;margin:4px 0 10px 35px;">${mensaje}</p>`
                     );

@@ -13,83 +13,83 @@
 
  
   <link rel="stylesheet" href="{{ url_for('static', filename='css/Operaciones/Editar_Deposito.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/Operaciones/Alertas_Editar_Deposito.css') }}">
 </head>
 <body>
 
   <div class="contenedor-central">
     <form class="form-usuario" id="formDeposito" aria-label="Formulario de depósito">
 
-      
       <button type="button" class="btn-volver" aria-label="Volver">
         <i class="bi bi-arrow-left"></i> Volver
       </button>
 
-      
       <div class="icono-usuario" aria-hidden="true">
         <i class="bi bi-cash-stack"></i>
       </div>
 
-      <h2 class="titulo">Editar Depósito</h2>
+      <h2 class="titulo">Registro de Depósito</h2>
 
-      
       <div class="seccion">
         <div class="seccion-header">
           <h3 class="seccion-titulo">Datos del Depósito</h3>
         </div>
 
-        
         <div class="input-icon float-label">
           <i class="bi bi-credit-card-2-front"></i>
-          <input type="text" id="dui" name="dui" placeholder=" " required>
+          <input type="text" id="dui" name="dui" placeholder=" " >
           <label for="dui">DUI o N° de cuenta *</label>
         </div>
 
+        <div class="input-icon float-label">
+          <i class="bi bi-coin"></i>
+          <input type="text" id="saldoActual" placeholder=" " readonly value="$0.00">
+          <label for="saldoActual">Saldo actual</label>
+        </div>
 
-       <div class="input-icon float-label">
-        <i class="bi bi-coin"></i>
-        <input type="text" id="saldoActual" placeholder=" " readonly value="$0.00">
-        <label for="saldoActual">Saldo actual</label>
-      </div>
-        
         <div class="input-icon float-label">
           <i class="bi bi-currency-dollar"></i>
-          <input type="number" id="monto" name="monto" placeholder=" " step="0.01" min="0.01" required>
+          <input type="number" id="monto" name="monto" placeholder=" " step="0.01" min="0.01" >
           <label for="monto">Monto *</label>
         </div>
 
-        
         <div class="input-icon float-label">
           <i class="bi bi-calendar3"></i>
-          <input type="date" id="fecha" name="fecha" required>
+          <input type="date" id="fecha" name="fecha" >
           <label for="fecha">Fecha del depósito *</label>
         </div>
 
-        
-        <div class="input-icon float-label">
+         <div class="input-icon float-label">
           <i class="bi bi-wallet2"></i>
-          <select id="tipo" name="tipo" required>
+          <select id="tipo" name="tipo" >
             <option value="" disabled selected hidden>Seleccione tipo</option>
             <option value="efectivo">Efectivo</option>
-            
           </select>
           <label for="tipo">Tipo de depósito *</label>
         </div>
 
       </div>
 
-      
       <div class="boton-centrado">
-        <button class="btnguardar" id="btnGuardar" type="submit">Guardar Cambios</button>
+        <button class="btnguardar" id="btnGuardar" type="submit">Guardar Depósito</button>
       </div>
-       <div class="boton-centrado">
-            <button class="btncancelar" type="submit">
-               Cancelar
-            </button>
-        </div>
         
 
     </form>
   </div>
+
+
+
+  <div id="contenedor-alertas"></div>
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="{{ url_for('static', filename='js/Operaciones/Alertas_Editar_Deposito.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/Operaciones/Validacion_Editar_Deposito.js') }}"></script>
+
+
+
+
 
 </body>
 </html>

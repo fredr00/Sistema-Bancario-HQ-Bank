@@ -5,47 +5,48 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Registro de Préstamo</title>
 
-  
+  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
 
-  
+  <!-- Bootstrap CSS (CDN) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
+  <!-- CSS propios -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/Operaciones/Prestamo.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/Operaciones/Alertas_Prestamo.css') }}">
 </head>
 <body>
 
 <div class="contenedor-central">
   <form class="form-usuario" id="formPrestamo" aria-label="Formulario de préstamo">
-
-    
-    <button type="button" class="btn-volver" aria-label="Volver">
+    <button type="button" class="btn-volver">
       <i class="bi bi-arrow-left"></i> Volver
     </button>
 
- 
-    <div class="icono-usuario" aria-hidden="true">
+    <div class="icono-usuario">
       <i class="bi bi-cash-coin"></i>
     </div>
 
     <h2 class="titulo">Registro de Préstamo</h2>
 
-    
     <div class="seccion">
       <div class="seccion-header">
         <h3 class="seccion-titulo">Datos del préstamo</h3>
       </div>
 
+      <!-- Campos del formulario -->
       <div class="input-icon float-label">
         <i class="bi bi-credit-card-2-front"></i>
-        <input type="text" id="dui" name="dui" placeholder=" " required>
+        <input type="text" id="dui" name="dui" placeholder=" ">
         <label for="dui">DUI o N° de cuenta  *</label>
       </div>
 
       <div class="input-icon float-label">
         <i class="bi bi-cash-stack"></i>
-        <input type="number" id="monto" name="monto" placeholder=" " required>
+        <input type="number" id="monto" name="monto" placeholder=" ">
         <label for="monto">Monto del préstamo *</label>
       </div>
 
@@ -53,15 +54,14 @@
         <div class="col-md-6">
           <div class="input-icon float-label">
             <i class="bi bi-percent"></i>
-            <input type="number" id="tasa" name="tasa" placeholder=" " required step="0.01">
+            <input type="number" id="tasa" name="tasa" placeholder=" " step="0.01">
             <label for="tasa">Tasa de interés (%) *</label>
           </div>
         </div>
-
         <div class="col-md-6">
           <div class="input-icon float-label">
             <i class="bi bi-calendar3"></i>
-            <input type="date" id="fechaInicio" name="fechaInicio" placeholder=" " required>
+            <input type="date" id="fechaInicio" name="fechaInicio" placeholder=" ">
             <label for="fechaInicio">Fecha de inicio *</label>
           </div>
         </div>
@@ -71,15 +71,14 @@
         <div class="col-md-6">
           <div class="input-icon float-label">
             <i class="bi bi-clock-history"></i>
-            <input type="number" id="plazo" name="plazo" placeholder=" " required>
+            <input type="number" id="plazo" name="plazo" placeholder=" ">
             <label for="plazo">Plazo (meses) *</label>
           </div>
         </div>
-
         <div class="col-md-6">
           <div class="input-icon float-label">
             <i class="bi bi-wallet2"></i>
-            <select id="formaPago" name="formaPago" required>
+            <select id="formaPago" name="formaPago">
               <option value="" disabled selected hidden></option>
               <option value="mensual">Mensual</option>
               <option value="quincenal">Quincenal</option>
@@ -92,7 +91,7 @@
 
       <div class="input-icon float-label">
         <i class="bi bi-check2-circle"></i>
-        <select id="estado" name="estado" required>
+        <select id="estado" name="estado">
           <option value="" disabled selected hidden></option>
           <option value="activo">Activo</option>
           <option value="finalizado">Finalizado</option>
@@ -102,13 +101,19 @@
       </div>
     </div>
 
-   
     <div class="boton-centrado">
       <button class="btnguardar" type="submit">Realizar préstamo</button>
     </div>
 
   </form>
 </div>
+
+<div id="contenedor-alertas"></div>
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="{{ url_for('static', filename='js/Operaciones/Alertas_Prestamo.js') }}"></script>
+<script src="{{ url_for('static', filename='js/Operaciones/Validaciones_Prestamo.js') }}"></script>
 
 </body>
 </html>
