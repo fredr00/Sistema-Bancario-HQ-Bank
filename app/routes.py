@@ -28,3 +28,55 @@ def vista_operaciones():
 @bp.route('/vista_deposito')
 def vista_deposito():
     return render_template('modules/gestion_operaciones/Deposito.html', title='Depósito')
+
+
+
+
+@bp.route('/vista_administracion')
+def vista_administracion():
+    return render_template('modules/gestion_operaciones/administracion_operaciones.html', title='Administracion')
+
+
+
+@bp.route('/tabla_deposito')
+def tabla_deposito():
+    return render_template('modules/gestion_operaciones/Tabla_Deposito.html', title='Administracion')
+
+
+@bp.route('/editar_deposito/<int:id>')
+def editar_deposito(id):
+    """Ruta para editar un depósito específico, acepta el ID."""
+    
+
+    return render_template('modules/gestion_operaciones/Editar_Deposito.html', 
+                           title=f'Editar Depósito #{id}',
+                           deposito_id=id)
+
+
+
+
+
+
+
+@bp.route('/prestamo')
+def prestamo():
+    return render_template('modules/gestion_operaciones/Prestamo.html', title='Administracion')
+
+
+
+@bp.route('/tabla_prestamo')
+def tabla_prestamo():
+    return render_template('modules/gestion_operaciones/Tabla_Prestamo.html', title='Administracion')
+
+
+@bp.route('/editar_prestamo/<int:id>')
+def editar_prestamo(id):
+    """Ruta para editar un depósito específico, acepta el ID."""
+    
+
+    return render_template('modules/gestion_operaciones/Editar_Prestamo.html', 
+                           title=f'Editar Prestamo #{id}',
+                           deposito_id=id)
+
+
+
