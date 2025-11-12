@@ -7,15 +7,11 @@ bp = Blueprint('main', __name__)
 def index():
     return render_template('index.html', title='Inicio')
 
-@bp.route('/servicios')
-def servicios():
-    return render_template('Servicios.html', title='Servicios')
-
-@bp.route('/gestion_cuentas/registrar')
+@bp.route('/registrar_cuentas')
 def registrar_cuentas():
     return render_template('modules/gestion_cuentas/registrar_cuentas.html', title='Registrar cuenta')
 
-@bp.route('/gestion_cuentas/listar')
+@bp.route('/listar')
 def listar_cuentas():
     return render_template('modules/gestion_cuentas/listar_cuentas.html', title='Listar cuentas')
 
