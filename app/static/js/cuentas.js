@@ -1,13 +1,9 @@
-/* ===== VALIDACIÓN BOOTSTRAP PARA FORMULARIOS =====
-   Aplica a cualquier <form> con class="needs-validation"
-   o con id="formRegistro" / "formEditar"
-*/
-(function () {
+// Validación Bootstrap + feedback simple (UI)
+(() => {
   'use strict';
-
-  const forms = document.querySelectorAll('.needs-validation, #formRegistro, #formEditar');
+  const forms = document.querySelectorAll('.needs-validation');
   Array.from(forms).forEach(form => {
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', e => {
       if (!form.checkValidity()) {
         e.preventDefault();
         e.stopPropagation();
@@ -17,44 +13,35 @@
   });
 })();
 
-/* ===== FILTRO/BÚSQUEDA EN LISTADO =====
-   Requiere:
-   - una tabla <tbody id="tablaCuentas"> ... </tbody>
-   - un input de búsqueda <input id="busqueda">
-   - (opcional) <select id="filtroTipo"> y <select id="filtroEstado">
-*/
-(function () {
-  const tbody = document.getElementById('tablaCuentas');
-  if (!tbody) return; // no estamos en la vista de listado
+// Búsqueda y filtros en la tabla (client-side)
+window.initTablaCuentas = function(){
+  const tbl = document.getElementById('tablaCuentas');
+  if(!tbl) return;
 
-  const rows = () => Array.from(tbody.querySelectorAll('tr'));
-  const q = document.getElementById('busqueda');
+  const rows = Array.from(tbl.querySelectorAll('tbody tr'));
+  const q = document.getElementById('buscar');
   const fTipo = document.getElementById('filtroTipo');
   const fEstado = document.getElementById('filtroEstado');
 
-  function normaliza(txt) {
-    return (txt || '').toString().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-  }
+  const aplica = () => {
+    const term = (q?.value || '').toLowerCase();
+    const tipo = fTipo?.value || '';
+    const estado = fEstado?.value || '';
 
-  function aplicaFiltros() {
-    const term = normaliza(q ? q.value : '');
-    const tipo = fTipo ? fTipo.value : '';
-    const estado = fEstado ? fEstado.value : '';
+    rows.forEach(tr=>{
+      const tds = tr.querySelectorAll('td,th');
+      const texto = (tds[1]?.innerText + tds[3]?.innerText + tds[9]?.innerText).toLowerCase();
+      const tipoTd = tr.querySelector('td:nth-child(9)')?.innerText || ''; // si tuvieras columna tipo
+      const estadoTd = tr.querySelector('td:nth-child(11)')?.innerText || '';
 
-    rows().forEach(tr => {
-      const txt = normaliza(tr.innerText);
-      const tipoCell = tr.querySelector('.tipo')?.innerText?.trim() || '';
-      const estadoCell = tr.querySelector('.estado')?.innerText?.trim() || '';
+      const matchTexto = !term || texto.includes(term);
+      const matchTipo = !tipo || tipoTd === tipo;
+      const matchEstado = !estado || estadoTd.trim() === estado;
 
-      const pasaTexto = term === '' || txt.includes(term);
-      const pasaTipo = !tipo || tipoCell === tipo;
-      const pasaEstado = !estado || estadoCell.includes(estado);
-
-      tr.style.display = (pasaTexto && pasaTipo && pasaEstado) ? '' : 'none';
+      tr.style.display = (matchTexto && matchTipo && matchEstado) ? '' : 'none';
     });
-  }
+  };
 
-  if (q) q.addEventListener('input', aplicaFiltros);
-  if (fTipo) fTipo.addEventListener('change', aplicaFiltros);
-  if (fEstado) fEstado.addEventListener('change', aplicaFiltros);
-})();
+  [q, fTipo, fEstado].forEach(el => el && el.addEventListener('input', aplica));
+  aplica();
+};
