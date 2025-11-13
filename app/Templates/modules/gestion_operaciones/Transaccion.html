@@ -38,18 +38,24 @@
         <input type="text" id="cuenta" name="cuenta" placeholder=" ">
         <label for="cuenta"> N° de cuenta *</label>
       </div>
-         <div class="input-icon float-label">
+        <div class="input-icon float-label">
   <i class="bi bi-bank"></i>
-  <select id="tipoCuenta" name="tipoCuenta">
-    <option value="" disabled hidden>Selecciona una opción</option>
-    <option value="ahorros" >Prestamo</option>
-    <option value="ahorros" >Retiro</option>
-    <option value="ahorros" >Deposito</option>
-    <option value="ahorros" >Tranferencia</option>
-    
+  <select name="operaciones" id="operaciones">
+    <option value="" selected disabled>Seleccione una opción</option>
+    <option value="Retiro">Retiro</option>
+    <option value="Prestamo">Préstamo</option>
+    <option value="Deposito">Depósito</option>
+    <option value="Transferencia">Transferencia</option>
   </select>
-  <label for="tipoCuenta">Tipo de Transacción</label>
 </div>
+
+
+<div class="input-icon float-label" id="campo-beneficiario" style="display:none; margin-top: 10px;">
+  <i class="bi bi-person-lines-fill"></i>
+  <input type="text" id="beneficiario" placeholder="Cuenta del beneficiario">
+  <label for="cuenta"> Cuenta del beneficiario *</label>
+</div>
+
 
 
       <div class="input-icon float-label">
@@ -58,11 +64,7 @@
         <label for="montoRetiro">Monto  *</label>
       </div>
 
-      <div class="input-icon float-label">
-        <i class="bi bi-credit-card-2-front"></i>
-        <input type="text" id="cuenta" name="cuenta" placeholder=" ">
-        <label for="cuenta"> Cuenta beneficiaria *</label>
-      </div>
+      
 
    
 
