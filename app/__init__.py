@@ -3,8 +3,8 @@ from flask import Flask
 def create_app():
     app = Flask(__name__)
 
-    # Registro de rutas
-    from .routes import main
-    app.register_blueprint(main)
+    # Importa el blueprint definido como `bp` en app/routes.py
+    from .routes import bp
+    app.register_blueprint(bp)
 
     return app
