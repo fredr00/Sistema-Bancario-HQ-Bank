@@ -8,6 +8,7 @@ header.site-header {
 
 .search-input {
     border-radius: 999px;
+    width: 500px;
     background: #f3f5fb;
     border: 1px solid #eee;
 }
