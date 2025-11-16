@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>Editar icono-usuario</title>
+    <title>Editar usuario</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Bootstrap -->
@@ -11,11 +11,13 @@
 
     <!-- Estilo -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/usuario/Editar_usuario.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/usuario/alertas.css') }}">
+
     </head>
     <body>
     <div class="contenedor-central">
-    <form class="form-usuario" id="formEditar" method="POST">
-
+    <form class="form-usuario" id="formEditar"  method="POST" action="{{ url_for('main.actualizar_usuario', id_usuario=usuario.id_usuario) }}">
+            <div id="contenedor-alertas"></div>
     <button type="button" class="btn-volver" onclick="window.location.href='/'">
         <i class="bi bi-arrow-left"></i> Volver
     </button>
@@ -23,26 +25,26 @@
     <div class="icono-usuario"><i class="bi bi-person-gear"></i></div>
     <h2 class="titulo">Editar Usuario</h2>
 
-    <input type="hidden" name="id_usuario" id="id_usuario">
+    <input type="hidden" name="id_usuario" id="id_usuario" value="{{ usuario.id_usuario }}">
 
     <div class="seccion">
         <h3 class="seccion-titulo">Identidad</h3>
 
         <div class="input-icon float-label">
             <i class="bi bi-person"></i>
-            <input type="text" id="nombre" name="nombre" placeholder=" " required>
+            <input type="text" id="nombre" name="nombre" placeholder=" " value="{{ usuario.nombre }}" >
             <label for="nombre">Nombre</label>
         </div>
 
         <div class="input-icon float-label">
             <i class="bi bi-people"></i>
-            <input type="text" id="apellidos" name="apellidos" placeholder=" " required>
+            <input type="text" id="apellidos" name="apellidos" placeholder=" " value="{{ usuario.apellidos }}" >
             <label for="apellidos">Apellidos</label>
         </div>
 
         <div class="input-icon float-label">
             <i class="bi bi-credit-card-2-front"></i>
-            <input type="text" id="documento_identidad" name="documento_identidad" placeholder=" " required>
+            <input type="text" id="documento_identidad" name="documento_identidad" placeholder=" " value="{{ usuario.documento_identidad }}" >
             <label for="documento_identidad">Documento de identidad</label>
         </div>
     </div>
@@ -52,19 +54,19 @@
 
         <div class="input-icon float-label">
             <i class="bi bi-envelope"></i>
-            <input type="email" id="correo" name="correo" placeholder=" " required>
+            <input type="email" id="correo" name="correo" placeholder=" " value="{{ usuario.correo }}" >
             <label for="correo">Correo electrónico</label>
         </div>
 
         <div class="input-icon float-label">
             <i class="bi bi-telephone"></i>
-            <input type="text" id="telefono" name="telefono" placeholder=" ">
+            <input type="text" id="telefono" name="telefono" placeholder=" " value="{{ usuario.telefono }}" >
             <label for="telefono">Teléfono</label>
         </div>
 
         <div class="input-icon float-label">
             <i class="bi bi-geo-alt"></i>
-            <input type="text" id="direccion" name="direccion" placeholder=" ">
+            <input type="text" id="direccion" name="direccion" placeholder=" " value="{{ usuario.direccion }}" >
             <label for="direccion">Dirección</label>
         </div>
     </div>
@@ -74,7 +76,7 @@
 
         <div class="input-icon float-label">
             <i class="bi bi-person-circle"></i>
-            <input type="text" id="usuario" name="usuario" placeholder=" " required>
+            <input type="text" id="usuario" name="usuario" placeholder=" " value="{{ usuario.usuario }}" >
             <label for="usuario">Usuario</label>
         </div>
 
@@ -90,21 +92,21 @@
 
         <div class="input-icon float-label">
             <select id="rol" name="rol" class="form-select" required>
-                <option value="Cliente">Cliente</option>
-                <option value="Administrador">Administrador</option>
+                <option value="Cliente" {{ "selected" if usuario.rol == "Cliente" else "" }}>Cliente</option>
+                <option value="Administrador" {{ "selected" if usuario.rol == "Administrador" else "" }}>Administrador</option>
             </select>
         </div>
 
         <div class="input-icon float-label">
             <select id="estado" name="estado" class="form-select" required>
-                <option value="Activo">Activo</option>
-                <option value="Inactivo">Inactivo</option>
-                <option value="Suspendido">Suspendido</option>
+                <option value="Activo" {{ "selected" if usuario.estado=="Activo" else "" }}>Activo</option>
+                <option value="Inactivo" {{ "selected" if usuario.estado=="Inactivo" else "" }}>Inactivo</option>
+                <option value="Suspendido" {{ "selected" if usuario.estado=="Suspendido" else "" }}>Suspendido</option>
             </select>
         </div>
 
     <div class="input-icon float-label">
-        <input type="date" id="fecha_registro" name="fecha_registro" required>
+        <input type="date" id="fecha_registro" name="fecha_registro" placeholder=" " value="{{ usuario.fecha_registro }}" disabled>
         <label for="fecha_registro">Fecha de registro</label>
     </div>
     </div>
@@ -114,5 +116,9 @@
     </div>
 </form>
 </div>
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
+<script src="{{ url_for('static', filename='js/validacion_editar_usuario.js') }}"></script>
 </body>
 </html>

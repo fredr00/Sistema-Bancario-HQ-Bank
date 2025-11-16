@@ -37,65 +37,48 @@
         </tr>
         </thead>
         <tbody>
+        {% for u in usuarios %}
         <tr>
-            <th scope="row">1</th>
-            <td>Edenilson</td>
-            <td>Martinez</td>
-            <td>12345678-9</td>
-            <td>Martines@example.com</td>
-            <td>7890-1234</td>
-            <td>Col. Centro, San Salvador</td>
-            <td>2025-11-08</td>
-            <td>Cliente</td>
-            <td>juanp</td>
-            <td><span class="badge bg-success">Activo</span></td>
+            <th scope="row">{{ loop.index }}</th>
+            <td>{{ u.nombre }}</td>
+            <td>{{ u.apellidos }}</td>
+            <td>{{ u.documento_identidad }}</td>
+            <td>{{ u.correo }}</td>
+            <td>{{ u.telefono or '-' }}</td>
+            <td>{{ u.direccion or '-' }}</td>
+            <td>{{ u.fecha_registro }}</td>
+            <td>{{ u.rol }}</td>
+            <td>{{ u.usuario }}</td>
             <td>
-                <div class="acciones">
-                    <a href="/Editar_usuario" class="btn-accion btn-editar" title="Editar">
-                        <i class="bi bi-pencil-square"></i>
-                    </a>
-
-                    <button class="btn-accion btn-ver" title="Ver">
-                        <i class="bi bi-eye"></i>
-                    </button>
-
-                    <button class="btn-accion btn-desactivar" title="Desactivar">
+            {% if u.estado == 'Activo' %}
+                <span class="badge bg-success">Activo</span>
+            {% elif u.estado == 'Inactivo' %}
+                <span class="badge bg-secondary">Inactivo</span>
+            {% else %}
+                <span class="badge bg-warning text-dark">Suspendido</span>
+            {% endif %}
+            </td>
+            <td>
+            <div class="acciones">
+                <a href="{{ url_for('main.editar_usuario', id_usuario=u.id_usuario) }}" class="btn-accion btn-editar" title="Editar">
+                    <i class="bi bi-pencil-square"></i>
+                </a>
+                <form method="post" action="{{ url_for('main.desactivar_usuario', id_usuario=u.id_usuario) }}" style="display:inline;">
+                    <button class="btn-accion btn-desactivar" title="Desactivar" type="submit">
                         <i class="bi bi-person-x"></i>
                     </button>
-                </div>
+                </form>
+            </div>
             </td>
-
         </tr>
-
+        {% else %}
         <tr>
-            <th scope="row">2</th>
-            <td>Lesly</td>
-            <td>Ramírez Torres</td>
-            <td>98765432-1</td>
-            <td>lely@example.com</td>
-            <td>6543-9876</td>
-            <td>Santa Tecla, La Libertad</td>
-            <td>2025-11-05</td>
-            <td>Administrador</td>
-            <td>anar</td>
-            <td><span class="badge bg-secondary">Inactivo</span></td>
-            <td>
-                <div class="acciones">
-                    <a href="/Editar_usuario" class="btn-accion btn-editar" title="Editar">
-                        <i class="bi bi-pencil-square"></i>
-                    </a>
-
-                    <button class="btn-accion btn-ver" title="Ver">
-                        <i class="bi bi-eye"></i>
-                    </button>
-
-                    <button class="btn-accion btn-desactivar" title="Desactivar">
-                        <i class="bi bi-person-x"></i>
-                    </button>
-                </div>
-            </td>
+            <td colspan="12" class="text-center">No hay usuarios registrados.</td>
         </tr>
+        {% endfor %}
         </tbody>
+
+
     </table>
     </div>
 

@@ -26,8 +26,7 @@ def registrar_usuario():
 @bp.route('/registrar_usuario', methods=['POST'])
 def registrar_usuario_api():
     """
-    Endpoint que recibe JSON (AJAX) y devuelve JSON.
-    No hace redirect: el front decide qué mostrar.
+    Ruta para registrar un nuevo usuario.
     """
     data = request.get_json(silent=True)
     if not data:
@@ -94,10 +93,78 @@ def vista_operaciones():
 
 @bp.route('/lista_usuarios')
 def lista_usuarios():
-    """Ruta para la lista de usuarios"""
-    return render_template('Modules/Create_User/lista_usuarios.html', title='Lista de Usuarios')
+    usuarios = Usuario.query.order_by(Usuario.id_usuario.desc()).all()
+    return render_template('Modules/Create_User/lista_usuarios.html', title='Lista de Usuarios', usuarios=usuarios)
 
-@bp.route('/Editar_usuario')
-def editar_usuario():
-    """Ruta para editar usuario"""
-    return render_template('Modules/Create_User/Editar_usuario.html', title='Editar Usuario')
+@bp.route('/Editar_usuario/<int:id_usuario>', methods=['GET'])
+def editar_usuario(id_usuario):
+    usuario = Usuario.query.get_or_404(id_usuario)
+    return render_template('Modules/Create_User/Editar_usuario.html', title='Editar Usuario', usuario=usuario)
+
+@bp.route('/Editar_usuario/<int:id_usuario>', methods=['POST'])
+def actualizar_usuario(id_usuario):
+    usuario = Usuario.query.get_or_404(id_usuario)
+
+    # extraer campos del form
+    nombre = request.form.get('nombre', '').strip()
+    apellidos = request.form.get('apellidos', '').strip()
+    documento = request.form.get('documento_identidad', '').strip()
+    correo = request.form.get('correo', '').strip().lower()
+    telefono = request.form.get('telefono', '').strip()
+    direccion = request.form.get('direccion', '').strip()
+    usuario_username = request.form.get('usuario', '').strip()
+    rol = request.form.get('rol', usuario.rol)
+    estado = request.form.get('estado', usuario.estado)
+    fecha_registro = request.form.get('fecha_registro')  # si quieres actualizarla
+
+    # validaciones mínimas
+    if not (nombre and apellidos and documento and correo and usuario_username):
+        flash("Complete los campos obligatorios.", "danger")
+        return redirect(url_for('main.editar_usuario', id_usuario=id_usuario))
+
+    # si el usuario cambió la contraseña y no está vacía -> hashearla
+    nueva_password = request.form.get('password', '')
+    if nueva_password:
+        usuario.password = generate_password_hash(nueva_password)
+
+    # asignar campos
+    usuario.nombre = nombre
+    usuario.apellidos = apellidos
+    usuario.documento_identidad = documento
+    usuario.correo = correo
+    usuario.telefono = telefono
+    usuario.direccion = direccion
+    usuario.usuario = usuario_username
+    usuario.rol = rol
+    usuario.estado = estado
+
+    try:
+        db.session.commit()
+        flash("Usuario actualizado con éxito.", "success")
+        return redirect(url_for('main.lista_usuarios'))
+    except IntegrityError:
+        db.session.rollback()
+        # detectar duplicados: documento, correo, usuario
+        msg = "Error al actualizar: datos duplicados."
+        if Usuario.query.filter(Usuario.documento_identidad == documento, Usuario.id_usuario != id_usuario).first():
+            msg = "El documento ya está registrado."
+        elif Usuario.query.filter(Usuario.correo == correo, Usuario.id_usuario != id_usuario).first():
+            msg = "El correo ya está registrado."
+        elif Usuario.query.filter(Usuario.usuario == usuario_username, Usuario.id_usuario != id_usuario).first():
+            msg = "El nombre de usuario ya está en uso."
+        flash(msg, "warning")
+        return redirect(url_for('main.editar_usuario', id_usuario=id_usuario))
+    except Exception as e:
+        db.session.rollback()
+        print("ERROR actualizar usuario:", e)
+        flash("Ocurrió un error al actualizar.", "danger")
+        return redirect(url_for('main.editar_usuario', id_usuario=id_usuario))
+    
+    # Desactivar usuario (ejemplo)
+@bp.route('/desactivar_usuario/<int:id_usuario>', methods=['POST'])
+def desactivar_usuario(id_usuario):
+    usuario = Usuario.query.get_or_404(id_usuario)
+    usuario.estado = 'Inactivo'
+    db.session.commit()
+    flash("Usuario desactivado.", "success")
+    return redirect(url_for('main.lista_usuarios'))
