@@ -32,3 +32,43 @@ function mostrarAlerta(tipo, titulo, mensaje) {
         });
     }, 4000);
     }
+
+function mostrarAlertaConfirmacion(titulo, mensaje, callbackConfirmar) {
+    const $contenedor = $('#contenedor-alertas');
+
+    const $alerta = $('<div>').addClass('alerta alerta_warning');
+
+    const $icono = $('<i>').addClass('bi bi-exclamation-circle');
+
+    const $contenido = $('<div>').addClass('contenido');
+    const $titulo = $('<h4>').text(titulo);
+    const $mensaje = $('<p>').text(mensaje);
+
+    // BOTONES
+    const $botones = $('<div>').css({
+        marginTop: '10px',
+        display: 'flex',
+        gap: '10px'
+    });
+
+    const $btnConfirmar = $('<button>')
+        .text('Sí, desactivar')
+        .css({ background: '#d97706', color: '#fff' })
+        .click(() => {
+            $alerta.remove();
+            callbackConfirmar();
+        });
+
+    const $btnCancelar = $('<button>')
+        .text('Cancelar')
+        .css({ background: '#374151', color: '#fff' })
+        .click(() => {
+            $alerta.remove();
+        });
+
+    $botones.append($btnConfirmar, $btnCancelar);
+
+    $contenido.append($titulo, $mensaje, $botones);
+    $alerta.append($icono, $contenido);
+    $contenedor.append($alerta);
+}

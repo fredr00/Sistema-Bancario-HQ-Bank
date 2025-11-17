@@ -81,3 +81,28 @@ table {
     padding: 6px 10px;
     border-radius: 12px;
 }
+
+.search-container {
+    transition: width 0.3s ease;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 45px 10px 20px;
+    border-radius: 20px !important;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.search-container:focus-within {
+    width: 100%;
+}
+
+.search-container i {
+    position: absolute;
+    top: 50%;
+    right: 25px;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #555;
+    pointer-events: none;
+}
