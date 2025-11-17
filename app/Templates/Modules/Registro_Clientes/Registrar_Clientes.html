@@ -8,11 +8,12 @@
   <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Iconos (Font Awesome) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="{{ url_for('static', filename='css/Registro_Clientes.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/alertas.css') }}">
 </head>
@@ -21,14 +22,16 @@
 
   <div class="contenedor-central">
     <div id="contenedor-alertas"></div>
-    <form class="form-usuario" action="procesar_registro.php" method="POST">
+
+    <!-- QUITAR action y method PARA QUE NO ENVÍE NADA -->
+    <form class="form-usuario" id="formCliente">
 
       <button class="btn-volver" type="button" onclick="history.back()">
-        <i class="fa-solid fa-arrow-left"></i> Volver
+        <i class="bi bi-arrow-left"></i> Volver
       </button>
 
       <div class="icono-usuario">
-        <i class="fa-solid fa-user-circle"></i>
+        <i class="bi bi-person-circle"></i>
       </div>
 
       <h2 class="titulo">Registro de Cliente</h2>
@@ -38,69 +41,53 @@
 
       <div class="form-columna">
 
+        <!-- USUARIO -->
         <div class="input-icon float-label">
-          <i class="fa-solid fa-user"></i>
-          <input type="text" id="usuario" name="usuario" placeholder=" " >
+          <i class="bi bi-person-fill"></i>
+          <input type="text" id="usuario" name="usuario" placeholder=" ">
           <label for="usuario">Nombre de usuario</label>
         </div>
 
+        <!-- CONTRASEÑA -->
         <div class="input-icon float-label">
-          <i class="fa-solid fa-lock"></i>
-          <input type="password" id="password" name="password" placeholder=" " minlength="6">
+          <i class="bi bi-lock-fill"></i>
+          <input type="password" id="password" name="password" placeholder=" ">
           <label for="password">Contraseña</label>
         </div>
 
+        <!-- DUI -->
         <div class="input-icon float-label">
-          <i class="fa-solid fa-user"></i>
-          <input type="text" id="nombre" name="nombre" placeholder=" " >
-          <label for="nombre">Nombre</label>
+          <i class="bi bi-credit-card-2-front-fill"></i>
+          <input type="text" id="dui" name="dui" placeholder=" ">
+          <label for="dui">DUI</label>
         </div>
 
-        <div class="input-icon float-label">
-          <i class="fa-solid fa-user-tag"></i>
-          <input type="text" id="apellidos" name="apellidos" placeholder=" ">
-          <label for="apellidos">Apellidos</label>
-        </div>
-
-        <div class="input-icon float-label">
-          <i class="fa-solid fa-id-card"></i>
-          <input type="text" id="documento" name="documento_identidad" placeholder=" " >
-          <label for="documento">Documento de identidad</label>
-        </div>
-
-        <div class="input-icon float-label">
-          <i class="fa-solid fa-envelope"></i>
-          <input type="email" id="correo" name="correo" placeholder=" " >
-          <label for="correo">Correo electrónico</label>
-        </div>
-
-        <div class="input-icon float-label">
-          <i class="fa-solid fa-phone"></i>
-          <input type="tel" id="telefono" name="telefono" placeholder=" " >
-          <label for="telefono">Teléfono</label>
-        </div>
-
-        <div class="input-icon float-label">
-          <i class="fa-solid fa-map-marker-alt"></i>
-          <input type="text" id="direccion" name="direccion" placeholder=" " >
-          <label for="direccion">Dirección</label>
-        </div>
-
+        <!-- CHECK TERMINOS -->
         <div class="form-check mt-4 mb-3 text-center">
-          <input class="form-check-input" type="checkbox" id="aceptarTerminos" name="aceptar_terminos" value="1" >
+          <input class="form-check-input" type="checkbox" id="aceptarTerminos" name="aceptacion_terminos" value="1">
           <label class="form-check-label" for="aceptarTerminos">
             Acepto los <a href="#" class="link-terminos">Términos y Condiciones</a>
           </label>
         </div>
 
         <button type="submit" class="btnguardar">Registrar Cliente</button>
+
       </div>
     </form>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
-<script src="{{ url_for('static', filename='js/validacion_cliente.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/validacion_cliente.js') }}"></script>
+
+  <!-- PREVENIR ENVÍO Y EJECUTAR VALIDACIONES -->
+  <script>
+    document.getElementById("formCliente").addEventListener("submit", function(e){
+        e.preventDefault(); // Detiene el envío
+        validarCliente();   // Llama a tus validaciones
+    });
+  </script>
+
 </body>
 </html>
