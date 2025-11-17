@@ -81,3 +81,117 @@ table {
     padding: 6px 10px;
     border-radius: 12px;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+.resumen-container {
+    margin-bottom: 25px;
+}
+
+.resumen-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid #D4AF37;
+}
+
+.resumen-card i {
+    font-size: 28px;
+    color: #D4AF37;
+    margin-bottom: 6px;
+}
+
+.resumen-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    margin: 5px 0;
+}
+
+.resumen-card span {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+}
+
+
+
+
+/* SECCIÓN TARJETAS (Resumen / Indicadores) */
+
+.resumen-card {
+   
+    border-radius: 12px;
+    margin-bottom: 20px;
+    
+   
+    height: 120px; 
+    
+ 
+    position: relative; 
+    overflow: hidden; 
+}
+
+
+
+/* Boton de busqueda */
+
+.search-container {
+    transition: width 0.3s ease;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 45px 10px 20px;
+    border-radius: 20px !important;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.search-container:focus-within {
+    width: 100%;
+}
+
+.search-container i {
+    position: absolute;
+    top: 50%;
+    right: 25px;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #555;
+    pointer-events: none;
+}
+
+
+
+.btn-volver {
+  position: absolute;
+  top: 55px;
+  left: 55px;
+  background: none;
+  border: none;
+  color: #374151;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.btn-volver:hover {
+  background: rgba(34,40,63,0.04);
+  color: #D4AF37;
+}

@@ -11,7 +11,7 @@ $(document).ready(function () {
     $(".input-icon i").removeClass("bi-exclamation-circle bi-check2-circle").css("color", "");
     $(".mensaje-error").remove();
 
-    const operacionSeleccionada = $("#operaciones").val(); // 🔹 Saber qué tipo de operación eligió
+    const operacionSeleccionada = $("#operaciones").val();
 
     // Validar cada campo
     $("#formRetiro input, #formRetiro select").each(function () {
@@ -22,11 +22,10 @@ $(document).ready(function () {
       let campoValido = true;
       let mensaje = "";
 
-      // 🔹 No validar el campo beneficiario si no se eligió "Transferencia"
       if (id === "beneficiario" && operacionSeleccionada !== "Transferencia") {
         campo.css({ "outline": "none", "box-shadow": "none" });
         icono.removeClass("bi-exclamation-circle bi-check2-circle").css("color", "");
-        return; // ⛔ Saltar validación
+        return;
       }
 
       if (valor === "") {
@@ -35,12 +34,12 @@ $(document).ready(function () {
       } else {
         switch (id) {
           case "cuenta":
-            campoValido = /^[0-9]{8,12}$/.test(valor);
+            campoValido = /^[0-9]{7,12}$/.test(valor);
             if (!campoValido) mensaje = "El número de cuenta debe tener entre 8 y 12 dígitos.";
             break;
 
           case "beneficiario":
-            campoValido = /^[0-9]{8,12}$/.test(valor);
+            campoValido = /^[0-9]{7,12}$/.test(valor);
             if (!campoValido) mensaje = "El número de cuenta del beneficiario debe tener entre 8 y 12 dígitos.";
             break;
 
@@ -49,14 +48,10 @@ $(document).ready(function () {
             if (!campoValido) mensaje = "El monto debe ser un número positivo.";
             break;
 
-          case "fechaRetiro":
-            campoValido = valor !== "";
-            if (!campoValido) mensaje = "Debe ingresar una fecha válida.";
-            break;
+          
         }
       }
 
-      // Aplicar estilos según validez
       if (!campoValido) {
         valido = false;
         if (valor !== "") errores++;
@@ -67,7 +62,6 @@ $(document).ready(function () {
         });
         icono.removeClass().addClass("bi bi-exclamation-circle").css("color", "#DC2626");
 
-        // 🟥 Mensaje debajo del campo
         const msg = $(`<div class="mensaje-error" style="color:#DC2626;font-size:0.8em;margin-top:4px;margin-left:35px;">${mensaje || "Campo obligatorio"}</div>`);
         campo.parent().after(msg);
       } else {
@@ -79,13 +73,38 @@ $(document).ready(function () {
       }
     });
 
-    // Mostrar alertas generales
-    if (vacios > 0 && errores === 0)
+    // Si todo es válido, enviar datos al backend
+    if (valido && vacios === 0 && errores === 0) {
+      const datos = {
+        cuenta: $("#cuenta").val(),
+        
+        operaciones: $("#operaciones").val(),
+        montoRetiro: $("#montoRetiro").val(),
+        beneficiario: $("#beneficiario").val() || null
+      };
+
+      fetch("/guardar_transaccion", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos)
+      })
+      .then(res => res.json())
+      .then(respuesta => {
+        if (respuesta.status === "ok") {
+          mostrarAlerta("exito", "Registro exitoso", "La transacción se guardó correctamente.");
+          $("#formRetiro")[0].reset(); // limpiar formulario
+        } else {
+          mostrarAlerta("error", "Error al guardar", respuesta.mensaje);
+        }
+      })
+      .catch(err => {
+        mostrarAlerta("error", "Error en la comunicación", err);
+      });
+    } else if (vacios > 0 && errores === 0) {
       mostrarAlerta("advertencia", "Campos vacíos", "Por favor completa todos los campos.");
-    else if (errores > 0)
+    } else if (errores > 0) {
       mostrarAlerta("error", "Errores en el formulario", "Algunos datos no cumplen con el formato requerido.");
-    else if (valido)
-      mostrarAlerta("exito", "Registro exitoso", "Todos los campos fueron validados correctamente.");
+    }
   });
 
   // Tooltip del campo cuenta
@@ -97,7 +116,7 @@ $(document).ready(function () {
     $(this).siblings(".tooltip-mensaje").fadeOut(200, function () { $(this).remove(); });
   });
 
-  // 🟢 Mostrar/Ocultar campo de beneficiario
+  // Mostrar/Ocultar campo de beneficiario
   const selectElement = document.getElementById("operaciones");
   const inputBeneficiario = document.getElementById("beneficiario");
   const contenedorBeneficiario = inputBeneficiario.closest(".input-icon");

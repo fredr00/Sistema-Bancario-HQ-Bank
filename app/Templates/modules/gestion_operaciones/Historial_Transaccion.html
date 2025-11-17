@@ -19,27 +19,90 @@
 </head>
 <body>
 
+  
+
   <div class="container-fluid table-container">
+    <button type="button" class="btn-volver" onclick="window.history.back()">
+      <i class="bi bi-arrow-left"></i> Volver
+    </button>
     <h2>Historial de Transacción</h2>
+    <div class="row justify-content-center mt-3 mb-4">
+      <div class="col-12 col-md-6 col-lg-4 position-relative search-container">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Buscar..." id="busquedaUsuarios">
+      </div>
+    </div>
+
+<!-- ======================= RESÚMENES / INDICADORES ======================= -->
+<div class="row resumen-container">
+
+  <div class="col-md-3">
+    <div class="resumen-card">
+      <i class="bi bi-arrow-down-circle"></i>
+      <h4>Total Depósitos</h4>
+      <span>{{ total_depositos }}</span>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="resumen-card">
+      <i class="bi bi-arrow-up-circle"></i>
+      <h4>Total Retiros</h4>
+      <span>{{ total_retiros }}</span>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="resumen-card">
+      <i class="bi bi-arrow-left-right"></i>
+      <h4>Total Transferencias</h4>
+      <span>{{ total_transferencias }}</span>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="resumen-card">
+      <i class="bi bi-cash-coin"></i>
+      <h4>Total Préstamos</h4>
+      <span>{{ total_prestamos }}</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ====================================================================== -->
+
 
     <table class="table table-hover align-middle">
-      <thead class="table-header-custom">
+    
+    <thead class="table-header-custom">
         <tr>
-          
           <th>Id_Transaccion</th>
           <th>Id_Cuenta</th>
           <th>Número de cuenta</th>
-          <th>Tipo de transaccion</th>
+          <th>Tipo de transacción</th>
           <th>Monto</th>
           <th>Cuenta Beneficiaria</th>
           <th>Fecha</th>
-          
-          
         </tr>
-      </thead>
+    </thead>
 
-      
-    </table>
+    <tbody>
+        {% for t in transacciones %}
+        <tr>
+            <td>{{ t.Id_Transaccion }}</td>
+            <td>{{ t.Id_Cuenta }}</td>
+            <td>{{ t.Numero_Cuenta }}</td>
+            <td>{{ t.Tipo_Transaccion }}</td>
+            <td>${{ "%.2f"|format(t.Monto) }}</td>
+            <td>{{ t.Cuenta_Beneficiaria or "—" }}</td>
+            <td>{{ t.Fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
   </div>
 
 
