@@ -1,5 +1,4 @@
 # app/models.py
-<<<<<<< HEAD
 from . import db
 from datetime import date
 
@@ -21,7 +20,6 @@ class Usuario(db.Model):
 
     def __repr__(self):
         return f"<Usuario {self.usuario}>"
-=======
 from app import db
 from datetime import datetime
 
@@ -52,4 +50,3 @@ class Transaccion(db.Model):
 
     def __repr__(self):
         return f"<Transaccion {self.Id_Transaccion} - {self.Tipo_Transaccion}>"
->>>>>>> origin/gestion_operaciones

@@ -18,6 +18,9 @@
     .btn-brand{ background:var(--brand-gold); border:none; }
     .btn-brand:hover{ background:var(--brand-gold-600); }
     .card-brand{ border-radius:14px; }
+    .nav-link-custom { text-decoration: none; color: var(--brand-dark); padding: .5rem .75rem; display: inline-block; }
+    .nav-link-custom:hover { text-decoration: none; color: var(--brand-gold-600); }
+    .top-row .btn-sign, .top-row .btn-register { margin-left: .4rem; }
   </style>
 
   <!-- Globales -->
@@ -34,13 +37,8 @@
   <!-- Fila superior -->
   <div class="top-row d-flex align-items-center justify-content-between px-3 py-2 border-bottom bg-white">
     <div class="d-flex align-items-center gap-2">
-<<<<<<< HEAD
-    <img src="{{ url_for('static', filename='img/LogoNavbar.png') }}" alt="logo" class="rounded-circle" width="40" height="40">
-    <span class="d-none d-sm-inline fw-semibold">High Quality Bank</span>
-=======
       <img src="{{ url_for('static', filename='img/LogoNavbar.png') }}" alt="logo" class="rounded-circle" width="40" height="40">
       <span class="d-none d-sm-inline fw-semibold">High Quality Bank</span>
->>>>>>> origin/Gestion_Cuentas
     </div>
 
     <!-- Buscador -->
@@ -55,47 +53,19 @@
     </div>
 
     <div class="d-flex align-items-center gap-2">
-<<<<<<< HEAD
-<<<<<<< HEAD
-    <button class="btn btn-sign">Iniciar sesión<i class="bi bi-arrow-right-short"></i></button>
-    <a href="/registrar_usuario"><button class="btn btn-register">Registrarse</button></a>
-=======
-    <a href="/autentificacion"><button class="btn btn-sign">Iniciar sesión<i class="bi bi-arrow-right-short"></i></button></a>
-    <button class="btn btn-register">Registrarse</button>
->>>>>>> origin/Gestion_Autenticacion
-=======
-      <button class="btn btn-outline-dark">Iniciar sesión<i class="bi bi-arrow-right-short ms-1"></i></button>
-      <button class="btn btn-brand text-white">Registrarse</button>
->>>>>>> origin/Gestion_Cuentas
+      <a href="/autentificacion" class="btn btn-outline-dark btn-sign">Iniciar sesión <i class="bi bi-arrow-right-short ms-1"></i></a>
+      <a href="/registrar_usuario" class="btn btn-brand text-white btn-register">Registrarse</a>
     </div>
   </div>
 
-<<<<<<< HEAD
-<!-- Fila inferior -->
-<div class="bottom-row d-flex align-items-center justify-content-between">
-
-    <!-- Menú -->
-    <nav class="d-flex align-items-center gap-2">
-    <a class="nav-link-custom" href="/vista_clientes">Clientes</a>
-    <a class="nav-link-custom" href="#">Cuentas </a>
-<<<<<<< HEAD
-    <a class="nav-link-custom" href="#">Operaciones</a>
-    <a class="nav-link-custom" href="/lista_usuarios">Lista de clientes</a>
-    <a class="nav-link-custom" href="#">....</a>
-=======
-  <!-- Fila inferior -->
+  <!-- Fila inferior (menú principal) -->
   <div class="bottom-row d-flex align-items-center justify-content-between px-3 bg-white border-bottom">
     <nav class="d-flex align-items-center gap-3">
-      <a class="nav-link-custom" href="#">Clientes</a>
-       <a class="nav-link-custom" href="{{url_for('main.registrar_cuentas')}}">Lista de cuentas</a>
+      <a class="nav-link-custom" href="/vista_clientes">Clientes</a>
+      <a class="nav-link-custom" href="{{ url_for('main.registrar_cuentas') }}">Lista de cuentas</a>
       <a class="nav-link-custom" href="#">Operaciones</a>
-      <a class="nav-link-custom" href="#">Préstamos</a>
->>>>>>> origin/Gestion_Cuentas
-=======
-    <a class="nav-link-custom" href="/transaccion">Transacciones</a>
-    <a class="nav-link-custom" href="/historial_transaccion">Administracion de Operaciones</a>  
-  <a class="nav-link-custom" href="#">....</a>
->>>>>>> origin/gestion_operaciones
+      <a class="nav-link-custom" href="/transaccion">Transacciones</a>
+      <a class="nav-link-custom" href="/historial_transaccion">Historial</a>
     </nav>
   </div>
 </header>
