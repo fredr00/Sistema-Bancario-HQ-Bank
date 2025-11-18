@@ -71,7 +71,7 @@
       <div class="col-md-3">
             <div class="resumen-card">
     <i class="bi bi-list-check"></i>
-    <h4>Total Filtradas</h4>
+    <h4>Total </h4>
     <span id="totalFiltradas">{{ transacciones|length }}</span>
   </div>
   
@@ -102,7 +102,7 @@
                 <td>{{ t.Id_Cuenta }}</td>
                 <td>{{ t.Numero_Cuenta }}</td>
                 <td>{{ t.Tipo_Transaccion }}</td>
-                <td>${{ "%.2f"|format(t.Monto) }}</td>
+                <td>${{ "{:,.2f}".format(t.Monto) }}</td>
                 <td>{{ t.Cuenta_Beneficiaria or "—" }}</td>
                 <td>{{ t.Fecha.strftime('%d/%m/%Y %H:%M') }}</td>
             </tr>
