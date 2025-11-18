@@ -25,66 +25,64 @@ def registrar_usuario():
 
 @bp.route('/registrar_usuario', methods=['POST'])
 def registrar_usuario_api():
-    """
-    Ruta para registrar un nuevo usuario.
-    """
+    # intentar JSON primero
     data = request.get_json(silent=True)
-    if not data:
-        return jsonify({"status":"error", "message":"Formato inválido; se esperaba JSON."}), 400
 
-    # Extraer y validar campos básicos
+    # si no hay JSON, tomar request.form (form-urlencoded)
+    if not data:
+        # request.form es un ImmutableMultiDict; convertimos a dict
+        data = request.form.to_dict()
+
+    # Para DEBUG: imprime headers y el body crudo (quita en producción)
+    print("HEADERS:", dict(request.headers))
+    print("RAW DATA:", request.get_data().decode(errors='ignore'))
+    print("PARSED DATA:", data)
+
+    # validaciones mínimas
     nombre = (data.get('nombre') or '').strip()
-    apellidos = (data.get('apellidos') or '').strip()
-    documento = (data.get('documento_identidad') or '').strip()
     correo = (data.get('correo') or '').strip().lower()
-    usuario = (data.get('usuario') or '').strip()
+    usuario_nombre = (data.get('usuario') or '').strip()
     password = data.get('password') or ''
     password_confirm = data.get('password_confirm') or ''
 
-    if not (nombre and apellidos and documento and correo and usuario):
-        return jsonify({"status":"error", "message":"Complete los campos obligatorios."}), 400
+    if not (nombre and correo and usuario_nombre):
+        return jsonify({"status":"error","message":"Complete los campos obligatorios."}), 400
     if password != password_confirm:
-        return jsonify({"status":"error", "message":"Las contraseñas no coinciden."}), 400
-    if len(password) < 6:
-        return jsonify({"status":"error", "message":"La contraseña debe tener al menos 6 caracteres."}), 400
-
-    # importar modelo dentro de la función
-    from .models import Usuario
+        return jsonify({"status":"error","message":"Las contraseñas no coinciden."}), 400
 
     nuevo = Usuario(
         nombre=nombre,
-        apellidos=apellidos,
-        documento_identidad=documento,
+        apellidos=data.get('apellidos'),
+        documento_identidad=data.get('documento_identidad'),
         correo=correo,
         telefono=data.get('telefono'),
         direccion=data.get('direccion'),
-        usuario=usuario,
+        usuario=usuario_nombre,
         password=generate_password_hash(password)
     )
 
     try:
         db.session.add(nuevo)
         db.session.commit()
-        # devolver mensaje de éxito 
-        return jsonify({"status":"success", "message":"Usuario registrado correctamente."}), 201
+        return jsonify({"status":"success","message":"Usuario registrado correctamente."}), 201
 
     except IntegrityError:
         db.session.rollback()
-        
-        if Usuario.query.filter_by(documento_identidad=documento).first():
+        # detectar duplicados
+        if Usuario.query.filter_by(documento_identidad=data.get('documento_identidad')).first():
             msg = "El documento ya está registrado."
         elif Usuario.query.filter_by(correo=correo).first():
             msg = "El correo ya está registrado."
-        elif Usuario.query.filter_by(usuario=usuario).first():
+        elif Usuario.query.filter_by(usuario=usuario_nombre).first():
             msg = "El nombre de usuario ya está en uso."
         else:
             msg = "Datos duplicados."
-        return jsonify({"status":"error", "message": msg}), 400
+        return jsonify({"status":"error","message":msg}), 400
 
     except Exception as e:
         db.session.rollback()
-        print("ERROR al crear usuario:", e)
-        return jsonify({"status":"error", "message":"Error interno del servidor."}), 500
+        print("ERROR crear usuario:", e)
+        return jsonify({"status":"error","message":"Error interno del servidor."}), 500
 
 @bp.route('/vista_operaciones')
 def vista_operaciones():

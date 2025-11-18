@@ -122,25 +122,6 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
 <script src="{{ url_for('static', filename='js/validacion_registro.js') }}"></script>
-<script>
-$(document).on("click", ".toggle-pass", function () {
-    const $ico = $(this);
-    const $input = $("#" + $ico.data("target"));
-
-    if ($input.attr("type") === "password") {
-        // actualmente oculto -> mostrar
-        $input.attr("type", "text");
-        $ico.removeClass("bi-eye-slash").addClass("bi-eye-fill");
-        $ico.attr("title", "Ocultar contraseña").attr("aria-pressed", "true");
-    } else {
-        // actualmente visible -> ocultar
-        $input.attr("type", "password");
-        $ico.removeClass("bi-eye-fill").addClass("bi-eye-slash");
-        $ico.attr("title", "Mostrar contraseña").attr("aria-pressed", "false");
-    }
-});
-
-</script>
     
 </body>
 </html>
