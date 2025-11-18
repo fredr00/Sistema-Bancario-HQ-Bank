@@ -31,6 +31,7 @@ function mostrarAlerta(tipo, titulo, mensaje) {
         $(this).remove();
         });
     }, 4000);
+<<<<<<< HEAD
     }
 
 function mostrarAlertaConfirmacion(titulo, mensaje, callbackConfirmar) {
@@ -71,4 +72,11 @@ function mostrarAlertaConfirmacion(titulo, mensaje, callbackConfirmar) {
     $contenido.append($titulo, $mensaje, $botones);
     $alerta.append($icono, $contenido);
     $contenedor.append($alerta);
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/Gestion_Autenticacion
+=======
+    }
+>>>>>>> origin/Gestion_Clientes
