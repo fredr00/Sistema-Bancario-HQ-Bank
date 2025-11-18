@@ -1,13 +1,31 @@
 from flask import Flask
+<<<<<<< HEAD
 from flask_sqlalchemy import SQLAlchemy
 from config import Config
 
 db = SQLAlchemy()
+=======
+<<<<<<< HEAD
+from app.routes import bp as main_bp
+=======
+from app.config import Config
+from config import DevelopmentConfig
+>>>>>>> origin/base
+
+def create_app():
+    app = Flask(__name__)
+<<<<<<< HEAD
+    app.register_blueprint(main_bp)
+    return app
+=======
+    app.config.from_object(DevelopmentConfig)
+>>>>>>> origin/Gestion_Cuentas
 
 def create_app():
     app = Flask(__name__, template_folder='templates', static_folder='static')
     app.config.from_object(Config)
 
+<<<<<<< HEAD
     db.init_app(app)
 
     from .routes import bp as main_bp
@@ -16,3 +34,7 @@ def create_app():
     from . import models  
 
     return app
+=======
+    return app
+>>>>>>> origin/base
+>>>>>>> origin/Gestion_Cuentas

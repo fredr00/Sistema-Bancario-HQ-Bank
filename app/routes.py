@@ -10,13 +10,11 @@ bp = Blueprint('main', __name__, template_folder='Templates', static_folder='sta
 @bp.route('/')
 @bp.route('/index')
 def index():
-    """Ruta principal de la aplicación"""
     return render_template('index.html', title='Inicio')
 
-@bp.route('/servicios')
-def servicios():
-    """Ruta de servicios"""
-    return render_template('Servicios.html', title='Servicios')
+@bp.route('/registrar_cuentas')
+def registrar_cuentas():
+    return render_template('modules/gestion_cuentas/registrar_cuentas.html', title='Registrar cuenta')
 
 @bp.route('/registrar_usuario', methods=['GET'])
 def registrar_usuario():
@@ -171,3 +169,11 @@ def desactivar_usuario(id_usuario):
 def autentificacion():
     """Ruta de autentificación"""
     return render_template('modules/loggeo/login.html', title='Autentificación')
+
+@bp.route('/listar')
+def listar_cuentas():
+    return render_template('modules/gestion_cuentas/listar_cuentas.html', title='Listar cuentas')
+
+@bp.route('/gestion_cuentas/editar/<int:cuenta_id>')
+def editar_cuentas(cuenta_id):
+    return render_template('modules/gestion_cuentas/editar_cuentas.html', title='Editar cuenta', cuenta_id=cuenta_id)
