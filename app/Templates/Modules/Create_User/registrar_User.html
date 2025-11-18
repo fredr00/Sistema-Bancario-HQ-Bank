@@ -91,18 +91,26 @@
         </div>
 
         <div class="input-icon float-label position-relative">
-        <i class="bi bi-lock"></i>
-            <input type="password" id="password" name="password" placeholder=" " aria-label="Contraseña">
+            <i class="bi bi-lock"></i>
+
+            <!-- visible por defecto -->
+            <input type="text" id="password" name="password" placeholder=" " aria-label="Contraseña">
             <label for="password">Contraseña</label>
-            <i class="bi bi-eye-fill toggle-password" id="togglePassword" style="position: absolute; right: -350px; top: 60%; transform: translateY(-50%); cursor: pointer;"></i>
+
+            <!-- icono inicial: eye-fill -->
+            <i class="bi bi-eye-fill toggle-pass" data-target="password" role="button" aria-pressed="true" title="Ocultar contraseña"></i>
         </div>
 
-        <div class="input-icon float-label">
+        <div class="input-icon float-label position-relative">
             <i class="bi bi-lock-fill"></i>
+
             <input type="password" id="password_confirm" name="password_confirm" placeholder=" " aria-label="Confirmar contraseña">
             <label for="password_confirm">Confirmar contraseña</label>
+
+            <!-- Botón mostrar/ocultar -->
+            <i class="bi bi-eye-fill toggle-pass" data-target="password_confirm"></i>
         </div>
-    </div>
+
 
     <!-- Botón registrarse -->
     <div class="boton-centrado">
@@ -114,5 +122,25 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
 <script src="{{ url_for('static', filename='js/validacion_registro.js') }}"></script>
+<script>
+$(document).on("click", ".toggle-pass", function () {
+    const $ico = $(this);
+    const $input = $("#" + $ico.data("target"));
+
+    if ($input.attr("type") === "password") {
+        // actualmente oculto -> mostrar
+        $input.attr("type", "text");
+        $ico.removeClass("bi-eye-slash").addClass("bi-eye-fill");
+        $ico.attr("title", "Ocultar contraseña").attr("aria-pressed", "true");
+    } else {
+        // actualmente visible -> ocultar
+        $input.attr("type", "password");
+        $ico.removeClass("bi-eye-fill").addClass("bi-eye-slash");
+        $ico.attr("title", "Mostrar contraseña").attr("aria-pressed", "false");
+    }
+});
+
+</script>
+    
 </body>
 </html>
