@@ -9,17 +9,17 @@ function mostrarAlerta(tipo, titulo, mensaje) {
 
     switch (tipo) {
         case 'exito':
-        $alerta.addClass('alerta_success');
-        $icono.addClass('bi bi-check2-circle');
-        break;
+            $alerta.addClass('alerta_success');
+            $icono.addClass('bi bi-check2-circle');
+            break;
         case 'advertencia':
-        $alerta.addClass('alerta_warning');
-        $icono.addClass('bi bi-exclamation-circle');
-        break;
+            $alerta.addClass('alerta_warning');
+            $icono.addClass('bi bi-exclamation-circle');
+            break;
         case 'error':
-        $alerta.addClass('alerta_error');
-        $icono.addClass('bi bi-exclamation-triangle');
-        break;
+            $alerta.addClass('alerta_error');
+            $icono.addClass('bi bi-exclamation-triangle');
+            break;
     }
 
     $contenido.append($titulo, $mensaje);
@@ -27,12 +27,12 @@ function mostrarAlerta(tipo, titulo, mensaje) {
     $contenedor.append($alerta);
 
     setTimeout(() => {
-        $alerta.fadeOut(400, function() {
-        $(this).remove();
+        $alerta.fadeOut(400, function () {
+            $(this).remove();
         });
     }, 4000);
-<<<<<<< HEAD
-    }
+}
+
 
 function mostrarAlertaConfirmacion(titulo, mensaje, callbackConfirmar) {
     const $contenedor = $('#contenedor-alertas');
@@ -45,7 +45,6 @@ function mostrarAlertaConfirmacion(titulo, mensaje, callbackConfirmar) {
     const $titulo = $('<h4>').text(titulo);
     const $mensaje = $('<p>').text(mensaje);
 
-    // BOTONES
     const $botones = $('<div>').css({
         marginTop: '10px',
         display: 'flex',
@@ -72,11 +71,4 @@ function mostrarAlertaConfirmacion(titulo, mensaje, callbackConfirmar) {
     $contenido.append($titulo, $mensaje, $botones);
     $alerta.append($icono, $contenido);
     $contenedor.append($alerta);
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/Gestion_Autenticacion
-=======
-    }
->>>>>>> origin/Gestion_Clientes
