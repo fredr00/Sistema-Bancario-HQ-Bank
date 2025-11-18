@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 // ===========================
 //     ALERTAS SIMPLES
 // ===========================
+=======
+>>>>>>> a26c8ea7a67960e4760bac7705744fa9350b09de
 function mostrarAlerta(tipo, titulo, mensaje) {
     const $contenedor = $('#contenedor-alertas');
 
@@ -15,12 +18,18 @@ function mostrarAlerta(tipo, titulo, mensaje) {
             $alerta.addClass('alerta_success');
             $icono.addClass('bi bi-check2-circle');
             break;
+<<<<<<< HEAD
 
+=======
+>>>>>>> a26c8ea7a67960e4760bac7705744fa9350b09de
         case 'advertencia':
             $alerta.addClass('alerta_warning');
             $icono.addClass('bi bi-exclamation-circle');
             break;
+<<<<<<< HEAD
 
+=======
+>>>>>>> a26c8ea7a67960e4760bac7705744fa9350b09de
         case 'error':
             $alerta.addClass('alerta_error');
             $icono.addClass('bi bi-exclamation-triangle');
@@ -39,13 +48,20 @@ function mostrarAlerta(tipo, titulo, mensaje) {
 }
 
 
+<<<<<<< HEAD
 // ===========================
 //   ALERTA DE CONFIRMACIÓN
 // ===========================
+=======
+>>>>>>> a26c8ea7a67960e4760bac7705744fa9350b09de
 function mostrarAlertaConfirmacion(titulo, mensaje, callbackConfirmar) {
     const $contenedor = $('#contenedor-alertas');
 
     const $alerta = $('<div>').addClass('alerta alerta_warning');
+<<<<<<< HEAD
+=======
+
+>>>>>>> a26c8ea7a67960e4760bac7705744fa9350b09de
     const $icono = $('<i>').addClass('bi bi-exclamation-circle');
 
     const $contenido = $('<div>').addClass('contenido');
@@ -74,6 +90,10 @@ function mostrarAlertaConfirmacion(titulo, mensaje, callbackConfirmar) {
         });
 
     $botones.append($btnConfirmar, $btnCancelar);
+<<<<<<< HEAD
+=======
+
+>>>>>>> a26c8ea7a67960e4760bac7705744fa9350b09de
     $contenido.append($titulo, $mensaje, $botones);
     $alerta.append($icono, $contenido);
     $contenedor.append($alerta);

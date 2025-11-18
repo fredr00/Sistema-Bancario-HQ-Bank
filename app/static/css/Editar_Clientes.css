@@ -1,0 +1,207 @@
+* { box-sizing: border-box; }
+html,body { height: 100%; margin: 0; }
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f5f5f5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* CONTENEDOR */
+.contenedor-central {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+/* FORMULARIO */
+.form-usuario {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 40px 32px;
+    position: relative;
+    box-shadow: 0 12px 36px rgba(11,22,38,0.08);
+    text-align: center;
+}
+
+/* BOTÓN VOLVER */
+.btn-volver {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: none;
+    border: none;
+    color: #374151;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+.btn-volver:hover { 
+    background: rgba(34,40,63,0.04); 
+    color: #D4AF37; 
+}
+
+/* ICONO */
+.icono-usuario {
+    margin-top: 6px;
+    margin-bottom: 8px;
+}
+.icono-usuario i {
+    font-size: 72px;
+    color: #D4AF37;
+    line-height: 1;
+}
+
+/* TITULO */
+.titulo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #111827;
+    margin: 6px 0 20px 0;
+    text-align: center;
+}
+
+/* COLUMNAS */
+.form-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* CAMPOS CON ICONO */
+.input-icon {
+    position: relative;
+    width: 100%;
+}
+
+.input-icon i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6B7280;
+    font-size: 16px;
+}
+
+/*************************************
+    ETIQUETA FLOTANTE (INPUT/SELECT)
+*************************************/
+.input-icon.float-label {
+    padding-top: 6px; 
+}
+
+/* LABEL */
+.input-icon.float-label label {
+    position: absolute;
+    left: 44px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #94A3B8;
+    background: transparent;
+    transition: 0.14s;
+    padding: 0 4px;
+}
+
+/* INPUT GENERAL */
+.input-icon.float-label input,
+.input-icon.float-label select {
+    width: 100%;
+    padding: 14px 12px 14px 44px;
+    border-radius: 10px;
+    border: 1px solid #E5E7EB;
+    background: #F8FAFC;
+    font-size: 15px;
+    color: #111827;
+    font-family: 'Roboto', sans-serif;
+    outline: none;
+    transition: .12s;
+}
+
+/* READONLY (FECHA) */
+.input-icon.float-label input[readonly] {
+    background: #f1f1f1;
+    cursor: not-allowed;
+}
+
+/* QUITAR FLECHA DEL SELECT EN CHROME */
+.input-icon select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%236B7280' height='18' viewBox='0 0 24 24' width='18' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 18px;
+}
+
+/* ACTIVACIÓN DE LABEL */
+.input-icon.float-label input:focus + label,
+.input-icon.float-label input:not(:placeholder-shown) + label,
+.input-icon.float-label select:focus + label,
+.input-icon.float-label select:not([value=""]) + label {
+    top: -8px;
+    transform: translateY(0);
+    font-size: 12px;
+    color: #6B7280;
+    background: #ffffff;
+}
+
+/* SELECT cuando tiene valor */
+.input-icon.float-label select.filled + label {
+    top: -8px;
+    font-size: 12px;
+    background: #fff;
+}
+
+/* FOCUS INPUT/SELECT */
+.input-icon.float-label input:focus,
+.input-icon.float-label select:focus {
+    border-color: rgba(212,175,55,0.8);
+    box-shadow: 0 6px 20px rgba(212,175,55,0.08);
+    background: #ffffff;
+}
+
+/* BOTÓN */
+.btnguardar {
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    border: none;
+    background: #D4AF37;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(212,175,55,0.12);
+    transition: transform .08s ease, background .12s ease;
+    margin-top: 18px; 
+    display: flex; 
+    justify-content: center; 
+}
+
+.btnguardar:hover { 
+    background: #B38E2E; 
+    transform: translateY(-1px); 
+}
+
+.btnguardar:focus { 
+    outline: none; 
+    box-shadow: 0 8px 28px rgba(212,175,55,0.16); 
+}

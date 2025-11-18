@@ -18,6 +18,9 @@
     .btn-brand{ background:var(--brand-gold); border:none; }
     .btn-brand:hover{ background:var(--brand-gold-600); }
     .card-brand{ border-radius:14px; }
+    .nav-link-custom { text-decoration: none; color: var(--brand-dark); padding: .5rem .75rem; display: inline-block; }
+    .nav-link-custom:hover { text-decoration: none; color: var(--brand-gold-600); }
+    .top-row .btn-sign, .top-row .btn-register { margin-left: .4rem; }
   </style>
 
   <!-- Globales -->
@@ -50,18 +53,19 @@
     </div>
 
     <div class="d-flex align-items-center gap-2">
-      <button class="btn btn-outline-dark">Iniciar sesión<i class="bi bi-arrow-right-short ms-1"></i></button>
-      <button class="btn btn-brand text-white">Registrarse</button>
+      <a href="/autentificacion" class="btn btn-outline-dark btn-sign">Iniciar sesión <i class="bi bi-arrow-right-short ms-1"></i></a>
+      <a href="/registrar_usuario" class="btn btn-brand text-white btn-register">Registrarse</a>
     </div>
   </div>
 
-  <!-- Fila inferior -->
+  <!-- Fila inferior (menú principal) -->
   <div class="bottom-row d-flex align-items-center justify-content-between px-3 bg-white border-bottom">
     <nav class="d-flex align-items-center gap-3">
-      <a class="nav-link-custom" href="#">Clientes</a>
-       <a class="nav-link-custom" href="{{url_for('main.registrar_cuentas')}}">Lista de cuentas</a>
+      <a class="nav-link-custom" href="/vista_clientes">Clientes</a>
+      <a class="nav-link-custom" href="{{ url_for('main.registrar_cuentas') }}">Lista de cuentas</a>
       <a class="nav-link-custom" href="#">Operaciones</a>
-      <a class="nav-link-custom" href="#">Préstamos</a>
+      <a class="nav-link-custom" href="/transaccion">Transacciones</a>
+      <a class="nav-link-custom" href="/historial_transaccion">Historial</a>
     </nav>
   </div>
 </header>
