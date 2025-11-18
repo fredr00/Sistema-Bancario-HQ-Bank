@@ -23,7 +23,7 @@
     
     <!-- Logo -->
     <div class="d-flex align-items-center gap-2">
-      <img src="{{ url_for('static', filename='img/LogoNavbar.png') }}" alt="logo" class="rounded-circle" width="40" height="40">
+    <img src="{{ url_for('static', filename='img/LogoNavbar.png') }}" alt="logo" class="rounded-circle" width="40" height="40">
     <span class="d-none d-sm-inline fw-semibold">High Quality Bank</span>
     </div>
 
@@ -43,7 +43,7 @@
     <!-- Sign in / Register -->
     <div class="d-flex align-items-center gap-2">
     <button class="btn btn-sign">Iniciar sesión<i class="bi bi-arrow-right-short"></i></button>
-    <button class="btn btn-register">Registrarse</button>
+    <a href="/registrar_usuario"><button class="btn btn-register">Registrarse</button></a>
     </div>
 </div>
 
@@ -55,7 +55,7 @@
     <a class="nav-link-custom" href="#">Clientes</a>
     <a class="nav-link-custom" href="#">Cuentas </a>
     <a class="nav-link-custom" href="#">Operaciones</a>
-    <a class="nav-link-custom" href="#">...</a>
+    <a class="nav-link-custom" href="/lista_usuarios">Lista de clientes</a>
     <a class="nav-link-custom" href="#">....</a>
     </nav>
 

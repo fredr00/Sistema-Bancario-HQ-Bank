@@ -1,13 +1,18 @@
 from flask import Flask
-from app.config import Config
-from config import DevelopmentConfig
+from flask_sqlalchemy import SQLAlchemy
+from config import Config
 
-def create_app(config_class=Config):
-    app = Flask(__name__)
-    app.config.from_object(DevelopmentConfig)
+db = SQLAlchemy()
 
-    # Registrar las rutas
-    from app import routes
-    app.register_blueprint(routes.bp)
+def create_app():
+    app = Flask(__name__, template_folder='templates', static_folder='static')
+    app.config.from_object(Config)
+
+    db.init_app(app)
+
+    from .routes import bp as main_bp
+    app.register_blueprint(main_bp)
+
+    from . import models  
 
     return app
