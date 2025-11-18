@@ -89,6 +89,7 @@ def vista_operaciones():
     """Ruta de vista_operaciones"""
     return render_template('modules/gestion_operaciones/vista_operaciones.html', title='Operaciones')
 
+<<<<<<< HEAD
 @bp.route('/lista_usuarios')
 def lista_usuarios():
     usuarios = Usuario.query.order_by(Usuario.id_usuario.desc()).all()
@@ -166,3 +167,9 @@ def desactivar_usuario(id_usuario):
     db.session.commit()
     flash("Usuario desactivado.", "success")
     return redirect(url_for('main.lista_usuarios'))
+=======
+@bp.route('/autentificacion')
+def autentificacion():
+    """Ruta de autentificación"""
+    return render_template('modules/loggeo/login.html', title='Autentificación')
+>>>>>>> origin/Gestion_Autenticacion
