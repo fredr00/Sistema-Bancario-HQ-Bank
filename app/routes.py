@@ -22,3 +22,8 @@ def registrar_usuario():
 def vista_operaciones():
     """Ruta de vista_operaciones"""
     return render_template('modules/gestion_operaciones/vista_operaciones.html', title='Operaciones')
+
+@bp.route('/autentificacion')
+def autentificacion():
+    """Ruta de autentificación"""
+    return render_template('modules/loggeo/login.html', title='Autentificación')

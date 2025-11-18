@@ -1,0 +1,145 @@
+/* reset general */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* fondo y tipografía */
+body {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 16px;
+  background-color: #f7f7f7;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  position: relative;
+}
+
+/* botón regresar */
+.btn-regresar {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  font-size: 22px;
+  color: #d4af37; /* dorado */
+  text-decoration: none;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.btn-regresar:hover {
+  color: #b99625;
+  transform: scale(1.1);
+}
+
+/* tarjeta de login */
+.card-login {
+  background: #fff;
+  width: 380px;
+  padding: 40px 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* logo */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.logo-login {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+/* título */
+.titulo {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+/* etiquetas y campos */
+form label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9fafb;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-control:focus {
+  border-color: #d4af37;
+}
+
+/* campo contraseña con botón ver */
+.campo-password {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ver-password {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.ver-password:hover {
+  color: #d4af37;
+}
+
+/* botón principal */
+.btn-guardar {
+  width: 100%;
+  background-color: #d4af37;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-guardar:hover {
+  background-color: #c3a12f;
+}
+
+/* enlace olvidar contraseña */
+.recuperar-password {
+  display: block;
+  margin-top: 15px;
+  color: #1a237e;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.recuperar-password:hover {
+  color: #0d47a1;
+  text-decoration: underline;
+}
