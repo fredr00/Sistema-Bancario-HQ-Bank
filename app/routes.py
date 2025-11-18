@@ -87,6 +87,7 @@ def vista_operaciones():
     """Ruta de vista_operaciones"""
     return render_template('modules/gestion_operaciones/vista_operaciones.html', title='Operaciones')
 
+<<<<<<< HEAD
 @bp.route('/lista_usuarios')
 def lista_usuarios():
     usuarios = Usuario.query.order_by(Usuario.id_usuario.desc()).all()
@@ -177,3 +178,21 @@ def listar_cuentas():
 @bp.route('/gestion_cuentas/editar/<int:cuenta_id>')
 def editar_cuentas(cuenta_id):
     return render_template('modules/gestion_cuentas/editar_cuentas.html', title='Editar cuenta', cuenta_id=cuenta_id)
+=======
+@bp.route('/vista_clientes')
+def vista_clientes():
+    """Ruta de vista_clientes"""
+    return render_template('Modules/Registro_Clientes/Registrar_Clientes.html', title='Clientes')
+
+@bp.route('/editar_clientes')
+def editar_clientes():
+    """Ruta de editar_clientes"""
+    return render_template('Modules/Registro_Clientes/Editar_Clientes.html', title='Clientes')
+
+@bp.route('/tabla_clientes')
+def tabla_clientes():
+    """Ruta de tabla_clientes"""
+    return render_template('Modules/Registro_Clientes/Tabla_Clientes.html', title='Clientes')
+
+
+>>>>>>> origin/Gestion_Clientes
