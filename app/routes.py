@@ -39,31 +39,26 @@ def registrar_usuario():
 
 @bp.route('/registrar_usuario', methods=['POST'])
 def registrar_usuario_api():
-    # intentar JSON primero
-    data = request.get_json(silent=True)
 
-    # si no hay JSON, tomar request.form (form-urlencoded)
-    if not data:
-        # request.form es un ImmutableMultiDict; convertimos a dict
-        data = request.form.to_dict()
+    # Tomamos los datos del form
+    data = request.form
 
-    # Para DEBUG: imprime headers y el body crudo (quita en producción)
-    print("HEADERS:", dict(request.headers))
-    print("RAW DATA:", request.get_data().decode(errors='ignore'))
-    print("PARSED DATA:", data)
+    nombre = data.get('nombre', '').strip()
+    correo = data.get('correo', '').strip().lower()
+    usuario_nombre = data.get('usuario', '').strip()
+    password = data.get('password', '')
+    password_confirm = data.get('password_confirm', '')
 
-    # validaciones mínimas
-    nombre = (data.get('nombre') or '').strip()
-    correo = (data.get('correo') or '').strip().lower()
-    usuario_nombre = (data.get('usuario') or '').strip()
-    password = data.get('password') or ''
-    password_confirm = data.get('password_confirm') or ''
-
+    # Validaciones mínimas
     if not (nombre and correo and usuario_nombre):
-        return jsonify({"status":"error","message":"Complete los campos obligatorios."}), 400
-    if password != password_confirm:
-        return jsonify({"status":"error","message":"Las contraseñas no coinciden."}), 400
+        flash("Complete los campos obligatorios.", "danger")
+        return redirect('/registrar_usuario')
 
+    if password != password_confirm:
+        flash("Las contraseñas no coinciden.", "danger")
+        return redirect('/registrar_usuario')
+
+    # Crear usuario
     nuevo = Usuario(
         nombre=nombre,
         apellidos=data.get('apellidos'),
@@ -78,25 +73,22 @@ def registrar_usuario_api():
     try:
         db.session.add(nuevo)
         db.session.commit()
-        return jsonify({"status":"success","message":"Usuario registrado correctamente."}), 201
+
+        # 🔥 IMPORTANTE:
+        # NO DEVUELVE JSON — SOLO REDIRIGE
+        return redirect('/registrar_usuario')
 
     except IntegrityError:
         db.session.rollback()
-        # detectar duplicados
-        if Usuario.query.filter_by(documento_identidad=data.get('documento_identidad')).first():
-            msg = "El documento ya está registrado."
-        elif Usuario.query.filter_by(correo=correo).first():
-            msg = "El correo ya está registrado."
-        elif Usuario.query.filter_by(usuario=usuario_nombre).first():
-            msg = "El nombre de usuario ya está en uso."
-        else:
-            msg = "Datos duplicados."
-        return jsonify({"status":"error","message":msg}), 400
+        flash("Datos duplicados.", "warning")
+        return redirect('/registrar_usuario')
 
     except Exception as e:
         db.session.rollback()
-        print("ERROR crear usuario:", e)
-        return jsonify({"status":"error","message":"Error interno del servidor."}), 500
+        print("ERROR:", e)
+        flash("Error interno del servidor.", "danger")
+        return redirect('/registrar_usuario')
+
 
 @bp.route('/vista_operaciones')
 def vista_operaciones():
