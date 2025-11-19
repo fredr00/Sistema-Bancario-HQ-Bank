@@ -170,8 +170,10 @@ def desactivar_usuario(id_usuario):
     usuario = Usuario.query.get_or_404(id_usuario)
     usuario.estado = 'Inactivo'
     db.session.commit()
+
     flash("Usuario desactivado.", "success")
     return redirect(url_for('main.lista_usuarios'))
+
 
 @bp.route('/autentificacion')
 def autentificacion():
@@ -271,3 +273,26 @@ def guardar_transaccion():
     except Exception as e:
         db.session.rollback()
         return jsonify({'status': 'error', 'mensaje': str(e)})
+    
+    
+    
+@bp.route('/api/usuarios')
+def api_usuarios():
+    usuarios = Usuario.query.order_by(Usuario.id_usuario.asc()).all()
+    data = []
+    for u in usuarios:
+        data.append({
+            "id_usuario": u.id_usuario,
+            "nombre": u.nombre,
+            "apellidos": u.apellidos,
+            "documento_identidad": u.documento_identidad,
+            "correo": u.correo,
+            "telefono": u.telefono,
+            "direccion": u.direccion,
+            "fecha_registro": str(u.fecha_registro),
+            "rol": u.rol,
+            "usuario": u.usuario,
+            "estado": u.estado
+        })
+    return jsonify(data)
+
