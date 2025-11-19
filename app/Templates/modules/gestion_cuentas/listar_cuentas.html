@@ -14,20 +14,14 @@
 
   <div class="container-fluid table-container">
 
-    <button type="button" class="btn-volver" aria-label="Volver" onclick="window.history.back();">
-      <i class="bi bi-arrow-left"></i> Volver
-    </button>
-
     <h2>Mis Cuentas</h2>
 
-    <!-- BOTÓN NUEVA CUENTA -->
     <div class="text-end mb-3">
       <a href="{{ url_for('main.registrar_cuentas') }}" class="btn btn-primary">
         <i class="bi bi-plus-circle"></i> Nueva cuenta
       </a>
     </div>
 
-    <!-- BUSCADOR -->
     <div class="row justify-content-center mt-3 mb-4">
       <div class="col-12 col-md-6 col-lg-4 position-relative search-container">
         <i class="bi bi-search"></i>
@@ -35,7 +29,6 @@
       </div>
     </div>
 
-    <!-- CARDS DE RESUMEN -->
     <div class="row resumen-container">
 
       <div class="col-md-3">
@@ -72,28 +65,35 @@
 
     </div>
 
-    <!-- TABLA -->
     <table class="table table-hover align-middle">
       <thead class="table-header-custom">
         <tr>
           <th>#</th>
-          <th>Número de cuenta</th>
-          <th>Tipo de cuenta</th>
+          <th>Número</th>
+          <th>Cliente</th>
+          <th>Tipo</th>
           <th>Moneda</th>
           <th>Saldo</th>
           <th>Estado</th>
-          <th>Fecha de creación</th>
+          <th>Fecha</th>
           <th>Acciones</th>
         </tr>
       </thead>
 
       <tbody id="tablaCuentas">
-        {% for c in cuentas %}
+
+        {% for c, cli in cuentas %}
         <tr>
           <td>{{ loop.index }}</td>
+
           <td>{{ c.numero_cuenta }}</td>
+
+          <!-- NOMBRE DEL CLIENTE -->
+          <td>{{ cli.nombre }} {{ cli.apellido }}</td>
+
           <td>{{ c.tipo_cuenta|capitalize }}</td>
           <td>{{ c.tipo_moneda }}</td>
+
           <td>${{ '%.2f'|format(c.saldo) }}</td>
 
           <td>
@@ -106,7 +106,7 @@
             </span>
           </td>
 
-          <td>{{ c.fecha_creacion.strftime('%Y-%m-%d') }}</td>
+          <td>{{ c.fecha_creacion.strftime('%Y-%m-%d') if c.fecha_creacion else '—' }}</td>
 
           <td>
             <a href="{{ url_for('main.editar_cuentas', cuenta_id=c.id_cuenta) }}"
@@ -114,30 +114,22 @@
               <i class="bi bi-pencil-square"></i>
             </a>
           </td>
+
         </tr>
         {% else %}
         <tr>
-          <td colspan="8" class="text-center text-muted">
-            No tienes cuentas registradas.
-          </td>
+          <td colspan="9" class="text-center text-muted">No tienes cuentas registradas.</td>
         </tr>
         {% endfor %}
+
       </tbody>
     </table>
 
   </div>
 
-  <!-- SCRIPTS -->
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/cuentas.js') }}"></script>
-
-  <script>
-    // activar búsqueda (debes tener esta función en cuentas.js)
-    if (typeof initTablaCuentas === 'function') {
-      initTablaCuentas();
-    }
-  </script>
-
 </body>
 </html>
+
+
+
+
