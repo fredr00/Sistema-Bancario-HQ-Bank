@@ -1,118 +1,127 @@
-{% extends 'base.html' %}
-{% block title %}Editar Cuenta{% endblock %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Cuenta</title>
 
-{% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/edi_reg_cuentas.css') }}">
-{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/edi_reg_cuentas.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
 
-{% block content %}
-<div class="contenedor-central">
+<body>
 
-  <form class="form-usuario needs-validation"
-        id="formEditarCuenta"
-        method="POST"
-        action="{{ url_for('main.editar_cuentas', cuenta_id=cuenta.id_cuenta) }}"
-        novalidate>
+  <a href="{{ url_for('main.listar_cuentas') }}" class="btn-volver">
+    <i class="fas fa-arrow-left"></i>
+  </a>
 
-    <button type="button" class="btn-volver"
-            onclick="window.location.href='{{ url_for('main.listar_cuentas') }}'">
-      <i class="bi bi-arrow-left"></i> Volver
-    </button>
+  <div class="contenedor-central">
 
-    <div class="icono-usuario">
-      <i class="bi bi-pencil-square"></i>
-    </div>
+    <form class="form-usuario needs-validation"
+          id="formEditarCuenta"
+          method="POST"
+          action="{{ url_for('main.editar_cuentas', cuenta_id=cuenta.id_cuenta) }}"
+          novalidate>
 
-    <h2 class="titulo">Editar Cuenta</h2>
-
-    <div class="seccion">
-      <div class="seccion-header"><h3 class="seccion-titulo">Cliente</h3></div>
-
-      <div class="input-icon float-label">
-        <i class="bi bi-person-circle"></i>
-        <select id="id_cliente" name="id_cliente" class="form-select" required>
-          {% for c in clientes %}
-          <option value="{{ c.id_cliente }}"
-            {% if c.id_cliente == cuenta.id_cliente %}selected{% endif %}>
-            {{ c.nombre }} {{ c.apellido }}
-          </option>
-          {% endfor %}
-        </select>
-        <label for="id_cliente">Cliente</label>
+      <div class="icono-usuario">
+        <i class="bi bi-pencil-square"></i>
       </div>
 
-      <div class="input-icon float-label">
-        <i class="bi bi-credit-card"></i>
-        <input type="text" id="numero_cuenta" name="numero_cuenta"
-               placeholder=" " value="{{ cuenta.numero_cuenta }}" required>
-        <label for="numero_cuenta">Número de cuenta</label>
-      </div>
-    </div>
+      <h2 class="titulo">Editar Cuenta</h2>
 
-    <div class="seccion">
-      <div class="seccion-header"><h3 class="seccion-titulo">Datos de la cuenta</h3></div>
+      <!-- ===================== CLIENTE ===================== -->
+      <div class="seccion">
+        <div class="seccion-header"><h3 class="seccion-titulo">Cliente</h3></div>
 
-      <div class="input-icon float-label">
-        <i class="bi bi-wallet2"></i>
-        <select id="tipo_cuenta" name="tipo_cuenta" class="form-select" required>
-          <option value="Ahorro"    {% if cuenta.tipo_cuenta=='Ahorro' %}selected{% endif %}>Ahorro</option>
-          <option value="Corriente" {% if cuenta.tipo_cuenta=='Corriente' %}selected{% endif %}>Corriente</option>
-          <option value="Inversion" {% if cuenta.tipo_cuenta=='Inversion' %}selected{% endif %}>Inversión</option>
-        </select>
-        <label for="tipo_cuenta">Tipo de cuenta</label>
-      </div>
+        <div class="input-icon float-label">
+          <i class="bi bi-person-circle"></i>
+          <select id="id_cliente" name="id_cliente" class="form-select" required>
+            {% for c in clientes %}
+            <option value="{{ c.id_usuario }}"
+              {% if c.id_usuario == cuenta.id_cliente %}selected{% endif %}>
+              {{ c.nombre }} {{ c.apellidos }}
+            </option>
+            {% endfor %}
+          </select>
+          <label for="id_cliente">Cliente</label>
+        </div>
 
-      <div class="input-icon float-label">
-        <i class="bi bi-cash-stack"></i>
-        <select id="tipo_moneda" name="tipo_moneda" class="form-select" required>
-          <option value="USD" {% if cuenta.tipo_moneda=='USD' %}selected{% endif %}>USD</option>
-          <option value="EUR" {% if cuenta.tipo_moneda=='EUR' %}selected{% endif %}>EUR</option>
-          <option value="MXN" {% if cuenta.tipo_moneda=='MXN' %}selected{% endif %}>MXN</option>
-          <option value="SVP" {% if cuenta.tipo_moneda=='SVP' %}selected{% endif %}>SVP</option>
-        </select>
-        <label for="tipo_moneda">Moneda</label>
+        <div class="input-icon float-label">
+          <i class="bi bi-credit-card"></i>
+          <input type="text" id="numero_cuenta" name="numero_cuenta"
+                 placeholder=" " value="{{ cuenta.numero_cuenta }}" required>
+          <label for="numero_cuenta">Número de cuenta</label>
+        </div>
       </div>
 
-      <div class="input-icon float-label">
-        <i class="bi bi-cash-coin"></i>
-        <input type="number" step="0.01" id="saldo" name="saldo"
-               placeholder=" " value="{{ cuenta.saldo }}" required>
-        <label for="saldo">Saldo</label>
+      <!-- ===================== DATOS DE LA CUENTA ===================== -->
+      <div class="seccion">
+        <div class="seccion-header"><h3 class="seccion-titulo">Datos de la cuenta</h3></div>
+
+        <div class="input-icon float-label">
+          <i class="bi bi-wallet2"></i>
+          <select id="tipo_cuenta" name="tipo_cuenta" class="form-select" required>
+            <option value="Ahorro"    {% if cuenta.tipo_cuenta=='Ahorro' %}selected{% endif %}>Ahorro</option>
+            <option value="Corriente" {% if cuenta.tipo_cuenta=='Corriente' %}selected{% endif %}>Corriente</option>
+            <option value="Inversion" {% if cuenta.tipo_cuenta=='Inversion' %}selected{% endif %}>Inversión</option>
+          </select>
+          <label for="tipo_cuenta">Tipo de cuenta</label>
+        </div>
+
+        <div class="input-icon float-label">
+          <i class="bi bi-cash-stack"></i>
+          <select id="tipo_moneda" name="tipo_moneda" class="form-select" required>
+            <option value="USD" {% if cuenta.tipo_moneda=='USD' %}selected{% endif %}>USD</option>
+            <option value="EUR" {% if cuenta.tipo_moneda=='EUR' %}selected{% endif %}>EUR</option>
+            <option value="MXN" {% if cuenta.tipo_moneda=='MXN' %}selected{% endif %}>MXN</option>
+            <option value="SVP" {% if cuenta.tipo_moneda=='SVP' %}selected{% endif %}>SVP</option>
+          </select>
+          <label for="tipo_moneda">Moneda</label>
+        </div>
+
+        <div class="input-icon float-label">
+          <i class="bi bi-cash-coin"></i>
+          <input type="number" step="0.01" id="saldo" name="saldo"
+                 placeholder=" " value="{{ cuenta.saldo }}" required>
+          <label for="saldo">Saldo</label>
+        </div>
       </div>
-    </div>
 
-    <div class="seccion">
-      <div class="seccion-header"><h3 class="seccion-titulo">Estado</h3></div>
+      <!-- ===================== ESTADO ===================== -->
+      <div class="seccion">
+        <div class="seccion-header"><h3 class="seccion-titulo">Estado</h3></div>
 
-      <div class="input-icon float-label">
-        <i class="bi bi-flag"></i>
-        <select id="estado" name="estado" class="form-select" required>
-          <option value="Activa"     {% if cuenta.estado=='Activa' %}selected{% endif %}>Activa</option>
-          <option value="Inactiva"   {% if cuenta.estado=='Inactiva' %}selected{% endif %}>Inactiva</option>
-          <option value="Bloqueada"  {% if cuenta.estado=='Bloqueada' %}selected{% endif %}>Bloqueada</option>
-        </select>
-        <label for="estado">Estado</label>
+        <div class="input-icon float-label">
+          <i class="bi bi-flag"></i>
+          <select id="estado" name="estado" class="form-select" required>
+            <option value="Activa"    {% if cuenta.estado=='Activa' %}selected{% endif %}>Activa</option>
+            <option value="Inactiva"  {% if cuenta.estado=='Inactiva' %}selected{% endif %}>Inactiva</option>
+            <option value="Bloqueada" {% if cuenta.estado=='Bloqueada' %}selected{% endif %}>Bloqueada</option>
+          </select>
+          <label for="estado">Estado</label>
+        </div>
+
+        <div class="input-icon float-label">
+          <i class="bi bi-calendar-event"></i>
+          <input type="text" value="{{ cuenta.fecha_creacion.strftime('%Y-%m-%d') }}" readonly>
+          <label>Fecha de creación</label>
+        </div>
       </div>
 
-      <div class="input-icon float-label">
-        <i class="bi bi-calendar-event"></i>
-        <input type="text" value="{{ cuenta.fecha_creacion.strftime('%Y-%m-%d') }}" readonly>
-        <label>Fecha de creación</label>
+      <!-- BOTÓN -->
+      <div class="boton-centrado">
+        <button class="btnguardar" type="submit">Guardar cambios</button>
       </div>
 
-    </div>
+    </form>
 
-    <div class="boton-centrado">
-      <button class="btnguardar" type="submit">Guardar cambios</button>
-    </div>
+  </div>
 
-  </form>
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/cuentas.js') }}"></script>
 
-</div>
-{% endblock %}
-
-{% block scripts %}
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
-<script src="{{ url_for('static', filename='js/cuentas.js') }}"></script>
-{% endblock %}
+</body>
+</html>

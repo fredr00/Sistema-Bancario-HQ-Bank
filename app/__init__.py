@@ -1,24 +1,25 @@
+# app/__init__.py
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
-from config import Config
 
-# Crear objeto DB global
 db = SQLAlchemy()
 
+
 def create_app():
-    app = Flask(__name__, template_folder='templates', static_folder='static')
-    
-    # Cargar configuración
+    app = Flask(__name__)
+
+    # ⬅️ OJO: config.py está en la RAÍZ del proyecto, no dentro de app/
+    from config import Config
     app.config.from_object(Config)
 
-    # Inicializar base de datos
+    # Debug: ver qué URI está usando realmente Flask
+    print(">>> URI QUE USA FLASK:", app.config["SQLALCHEMY_DATABASE_URI"])
+
+    # Inicializar SQLAlchemy
     db.init_app(app)
 
-    # Registrar Blueprints
-    from app.routes import bp
-    app.register_blueprint(bp)
-
-    # Importar modelos (muy importante para que SQLAlchemy los detecte)
-    from app import models
+    # Registrar blueprint principal
+    from .routes import bp as main_bp
+    app.register_blueprint(main_bp)
 
     return app
