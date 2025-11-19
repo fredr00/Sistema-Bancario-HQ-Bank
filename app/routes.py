@@ -26,6 +26,10 @@ def tabla_clientes():
 @bp.route('/')
 @bp.route('/index')
 def index():
+    return render_template('modules/loggeo/login.html', title='Inicio')
+
+@bp.route('/base')
+def base():
     return render_template('index.html', title='Inicio')
 
 @bp.route('/registrar_cuentas')

@@ -94,14 +94,16 @@ $(document).ready(function () {
                 "Errores en el formulario",
                 "Algunos datos no cumplen con el formato requerido."
             );
-        } else if (valido) {
-            mostrarAlerta(
-                "exito",
-                "Inicio exitoso",
-                "Datos validados correctamente."
-            );
-            this.submit();
-        }
+            } else if (valido) {
+                mostrarAlerta(
+                    "exito",
+                    "Inicio exitoso",
+                    "Datos validados correctamente."
+                );
+                // Redirige a base.html
+                window.location.href = "/base";
+            }
+
 
         if (!valido) {
             $("html, body").animate(
