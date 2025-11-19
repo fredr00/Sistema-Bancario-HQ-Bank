@@ -1,11 +1,29 @@
+/* ==========================================================
+   LISTAR CUENTAS – CLIENTES
+   Basado en la guía de diseño: Poppins + Roboto
+   ========================================================== */
+
+/* Importación de fuentes oficiales */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap');
+
+/* ========================
+   ESTILOS GENERALES
+   ======================== */
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Roboto', sans-serif;
     background-color: #f8f9fa;
     padding: 30px;
 }
 
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ========================
+   CONTENEDOR PRINCIPAL
+   ======================== */
 .table-container {
-    background-color: #fff;
+    background-color: #ffffff;
     padding: 30px;
     border-radius: 15px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
@@ -15,69 +33,102 @@ body {
 }
 
 h2 {
-    font-weight: 600;
+    font-weight: 700;
+    font-size: 26px;
     margin-bottom: 25px;
     text-align: center;
 }
 
+/* ========================
+   TABLA
+   ======================== */
 table {
-    min-width: 1200px;
+    min-width: 900px;
+    font-family: 'Roboto', sans-serif;
 }
 
-.table th, .table td {
+.table th {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.table th,
+.table td {
     vertical-align: middle;
     text-align: center;
     white-space: nowrap;
 }
 
-/* ✅ COLOR PERSONALIZADO DEL HEADER */
 .table-header-custom {
     background-color: #111827 !important;
     color: #F7FAEF !important;
 }
 
-.table-header-custom th {
-    background-color: #111827 !important;
-    color: #F7FAEF !important;
-}
-
-.acciones {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-}
-
-.btn-accion {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.1rem;
-    color: #fff;
-    border: none;
-}
-
-.btn-editar {
-    background-color: #16A34A;
-}
-
-.btn-ver {
-    background-color: #FACC15;
-    color: #000;
-}
-
-.btn-desactivar {
-    background-color: #DC2626;
-}
-
-.btn-accion:hover {
-    opacity: 0.8;
-}
-
+/* ========================
+   BADGES DE ESTADO
+   ======================== */
 .badge {
+    font-family: 'Poppins', sans-serif;
     font-size: 0.8rem;
     padding: 6px 10px;
     border-radius: 12px;
+}
+
+/* ========================
+   TARJETAS RESUMEN
+   ======================== */
+.resumen-container {
+    margin-bottom: 25px;
+}
+
+.resumen-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid #D4AF37;
+    height: 120px;
+}
+
+.resumen-card i {
+    font-size: 28px;
+    color: #D4AF37;
+}
+
+.resumen-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.resumen-card span {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ========================
+   BUSCADOR
+   ======================== */
+.search-container {
+    transition: width 0.3s ease;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 10px 45px 10px 20px;
+    border-radius: 20px !important;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+    font-family: 'Roboto', sans-serif;
+}
+
+.search-container i {
+    position: absolute;
+    top: 50%;
+    right: 25px;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #555;
+    pointer-events: none;
 }
