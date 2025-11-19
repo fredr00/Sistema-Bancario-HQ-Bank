@@ -116,6 +116,27 @@ td:nth-child(4) {
     background-color: #DC2626 !important;
 }
 
+.btn-volver {
+    position: absolute;
+    background: none;
+    border: none;
+    color: #374151;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+.btn-volver:hover { 
+    background: rgba(34,40,63,0.04); 
+    color: #D4AF37; 
+}
+
 /* ======== RESPONSIVE ======== */
 @media (max-width: 992px) {
     table {

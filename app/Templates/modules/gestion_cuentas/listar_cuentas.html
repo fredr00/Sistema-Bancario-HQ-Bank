@@ -1,121 +1,124 @@
-{% extends 'base.html' %}
-{% block title %}Lista de Cuentas{% endblock %}
-{% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/cuentas/listar_cuentas.css') }}">
-{% endblock %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Cuentas</title>
 
-{% block content %}
-<div class="container-fluid table-container">
-  <div class="d-flex align-items-center justify-content-between mb-3">
-    <h2 class="m-0">Lista de Cuentas</h2>
-    <a href="{{ url_for('main.registrar_cuentas') }}" class="btn btn-brand text-white">
-      <i class="bi bi-plus-lg me-1"></i> Nueva cuenta
-    </a>
-  </div>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lista_cuentas.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
 
-  <!-- Buscador / filtros -->
-  <div class="row g-2 mb-3">
-    <div class="col-md-5">
-      <input id="buscar" class="form-control" placeholder="Buscar por nombre, banco o número…">
-    </div>
-    <div class="col-md-3">
-      <select id="filtroTipo" class="form-select">
-        <option value="">Tipo (todos)</option>
-        <option>Corriente</option>
-        <option>Ahorros</option>
-        <option>Institucional</option>
-      </select>
-    </div>
-    <div class="col-md-3">
-      <select id="filtroEstado" class="form-select">
-        <option value="">Estado (todos)</option>
-        <option>Activa</option>
-        <option>Inactiva</option>
-        <option>Bloqueada</option>
-      </select>
-    </div>
-  </div>
+<body>
 
-  <div class="table-responsive">
-    <table id="tablaCuentas" class="table table-hover align-middle">
+  <div class="container-fluid table-container">
+    <button type="button" class="btn-volver" aria-label="Volver" href="/" onclick="window.history.back();">
+        <i class="bi bi-arrow-left"></i> Volver
+    </button>
+    <h2>Mis Cuentas</h2>
+
+    <!-- BUSCADOR -->
+    <div class="row justify-content-center mt-3 mb-4">
+      <div class="col-12 col-md-6 col-lg-4 position-relative search-container">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Buscar..." id="busquedaCuentas" class="form-control">
+      </div>
+    </div>
+
+    <!-- CARDS DE RESUMEN -->
+    <div class="row resumen-container">
+
+      <div class="col-md-3">
+        <div class="resumen-card">
+          <i class="bi bi-card-list"></i>
+          <h4>Total de cuentas</h4>
+          <span>{{ total_cuentas or 0 }}</span>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="resumen-card">
+          <i class="bi bi-check-circle"></i>
+          <h4>Cuentas activas</h4>
+          <span>{{ total_activas or 0 }}</span>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="resumen-card">
+          <i class="bi bi-pause-circle"></i>
+          <h4>Cuentas inactivas</h4>
+          <span>{{ total_inactivas or 0 }}</span>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="resumen-card">
+          <i class="bi bi-cash-coin"></i>
+          <h4>Saldo total</h4>
+          <span>$ {{ saldo_total or 0 }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABLA -->
+    <table class="table table-hover align-middle">
       <thead class="table-header-custom">
         <tr>
           <th>#</th>
-          <th>Nombre</th>
-          <th>Apellidos</th>
-          <th>Documento</th>
-          <th>Correo</th>
-          <th>Teléfono</th>
-          <th>Dirección</th>
-          <th>Fecha Registro</th>
-          <th>Rol</th>
-          <th>Usuario</th>
+          <th>Número de cuenta</th>
+          <th>Tipo de cuenta</th>
+          <th>Moneda</th>
+          <th>Saldo</th>
           <th>Estado</th>
-          <th>Acciones</th>
+          <th>Fecha de creación</th>
         </tr>
       </thead>
-      <tbody>
-        {% for i, u in enumerate(usuarios or [], start=1) %}
+
+      <tbody id="tablaCuentas">
+        {% for c in cuentas %}
         <tr>
-          <th scope="row">{{ i }}</th>
-          <td>{{ u.nombre }}</td>
-          <td>{{ u.apellidos }}</td>
-          <td>{{ u.documento }}</td>
-          <td>{{ u.correo }}</td>
-          <td>{{ u.telefono }}</td>
-          <td>{{ u.direccion }}</td>
-          <td>{{ u.fecha }}</td>
-          <td>{{ u.rol }}</td>
-          <td>{{ u.usuario }}</td>
+          <td>{{ loop.index }}</td>
+          <td>{{ c.numero_cuenta }}</td>
+          <td>{{ c.tipo_cuenta|capitalize }}</td>
+          <td>{{ c.tipo_moneda }}</td>
+          <td>${{ '%.2f'|format(c.saldo) }}</td>
+
           <td>
-            <span class="badge {% if u.estado=='Activo' %}bg-success{% elif u.estado=='Inactivo' %}bg-secondary{% else %}bg-warning text-dark{% endif %}">
-              {{ u.estado }}
+            <span class="badge 
+              {% if c.estado == 'Activa' %}bg-success
+              {% elif c.estado == 'Inactiva' %}bg-secondary
+              {% else %}bg-danger
+              {% endif %}">
+              {{ c.estado }}
             </span>
           </td>
-          <td>
-            <div class="acciones">
-              <a class="btn-accion btn-editar" title="Editar" href="{{ url_for('main.editar_cuentas', id=u.id) }}">
-                <i class="bi bi-pencil-square"></i>
-              </a>
-              <button class="btn-accion btn-ver" title="Ver" type="button">
-                <i class="bi bi-eye"></i>
-              </button>
-              <button class="btn-accion btn-desactivar" title="Desactivar" type="button">
-                <i class="bi bi-person-x"></i>
-              </button>
-            </div>
+
+          <td>{{ c.fecha_creacion.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center text-muted">
+            No tienes cuentas registradas.
           </td>
         </tr>
         {% endfor %}
-
-        {% if not usuarios %}
-        <!-- Demo estático si no hay datos del backend -->
-        <tr>
-          <th scope="row">1</th>
-          <td>Edenilson</td><td>Martínez</td><td>12345678-9</td><td>eden@example.com</td>
-          <td>7890-1234</td><td>San Salvador</td><td>2025-11-08</td>
-          <td>Cliente</td><td>edenm</td>
-          <td><span class="badge bg-success">Activo</span></td>
-          <td>
-            <div class="acciones">
-              <a class="btn-accion btn-editar" title="Editar" href="{{ url_for('main.editar_cuentas', id=1) }}"><i class="bi bi-pencil-square"></i></a>
-              <button class="btn-accion btn-ver" title="Ver" type="button"><i class="bi bi-eye"></i></button>
-              <button class="btn-accion btn-desactivar" title="Desactivar" type="button"><i class="bi bi-person-x"></i></button>
-            </div>
-          </td>
-        </tr>
-        {% endif %}
       </tbody>
     </table>
-  </div>
-</div>
-{% endblock %}
 
-{% block scripts %}
-<script>
-  // Inicializa búsqueda/filtros si existe la tabla
-  window.addEventListener('DOMContentLoaded', () => {
-    if (window.initTablaCuentas) window.initTablaCuentas();
-  });
-</script>
-{% endblock %}
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/cuentas.js') }}"></script>
+
+  <script>
+    // activar búsqueda
+    initTablaCuentas();
+  </script>
+
+</body>
+</html>
