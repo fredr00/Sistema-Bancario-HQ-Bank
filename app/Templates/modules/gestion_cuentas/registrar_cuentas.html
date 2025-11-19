@@ -41,7 +41,7 @@
           <i class="bi bi-person-badge"></i>
 
           <select id="id_cliente" name="id_cliente" class="form-select" required>
-            <option value="">Seleccione un cliente…</option>
+            <option value=""></option>
             {% for c in clientes %}
             <option value="{{ c.id_cliente }}">{{ c.nombre }} {{ c.apellido }}</option>
             {% endfor %}
@@ -69,7 +69,7 @@
           <i class="bi bi-wallet2"></i>
 
           <select id="tipo_cuenta" name="tipo_cuenta" class="form-select" required>
-            <option value="">Seleccione tipo…</option>
+            <option value=""></option>
             <option value="Ahorro">Ahorro</option>
             <option value="Corriente">Corriente</option>
             <option value="Inversion">Inversión</option>
@@ -82,7 +82,7 @@
           <i class="bi bi-cash-stack"></i>
 
           <select id="tipo_moneda" name="tipo_moneda" class="form-select" required>
-            <option value="">Seleccione moneda…</option>
+            <option value=""></option>
             <option value="USD">USD</option>
             <option value="EUR">EUR</option>
             <option value="MXN">MXN</option>
