@@ -30,3 +30,4 @@ function mostrarAlerta(tipo, titulo, mensaje) {
         $alerta.fadeOut(400, function() { $(this).remove(); });
     }, 4000);
 }
+window.mostrarAlerta = mostrarAlerta;

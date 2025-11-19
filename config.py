@@ -1,9 +1,14 @@
+
+
 import os
 from dotenv import load_dotenv
 
 
-load_dotenv()  
+# Primero cargamos el .env
+load_dotenv()
 
+# Ahora sí imprimimos (solo para probar)
+print("DATABASE_URL =", os.getenv("DATABASE_URL"))
 
 
 class Config:
@@ -11,7 +16,7 @@ class Config:
 
     SQLALCHEMY_DATABASE_URI = os.getenv(
         "DATABASE_URL",
-        "mysql+pymysql://root:roothq@localhost/sistema_bancario"
+        "mysql+pymysql://root:admin123@localhost:3306/sistema_bancario"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 

@@ -1,9 +1,10 @@
-from flask import render_template, request, redirect, url_for, flash, Blueprint
-from flask import request, jsonify
+from flask import render_template, request, redirect, url_for, flash, Blueprint, jsonify
 from werkzeug.security import generate_password_hash
 from sqlalchemy.exc import IntegrityError
-from app.models import Usuario
+from sqlalchemy import text
+from app.models import Usuario, Transaccion
 from app import db
+
 
 bp = Blueprint('main', __name__, template_folder='Templates', static_folder='static')
 
