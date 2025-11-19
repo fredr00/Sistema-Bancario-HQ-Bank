@@ -1,3 +1,4 @@
+# app/__init__.py
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from config import Config
@@ -6,7 +7,12 @@ from config import Config
 db = SQLAlchemy()
 
 def create_app():
-    app = Flask(__name__, template_folder='templates', static_folder='static')
+    # Indicar correctamente dónde están Templates y static
+    app = Flask(
+        __name__,
+        template_folder='Templates',   # ✔️ Carpeta real
+        static_folder='static'         # ✔️ Carpeta real
+    )
     
     # Cargar configuración
     app.config.from_object(Config)
@@ -14,11 +20,11 @@ def create_app():
     # Inicializar base de datos
     db.init_app(app)
 
-    # Registrar Blueprints
+    # Registrar Blueprint principal
     from app.routes import bp
     app.register_blueprint(bp)
 
-    # Importar modelos (muy importante para que SQLAlchemy los detecte)
+    # Cargar modelos para que SQLAlchemy los registre
     from app import models
 
     return app
