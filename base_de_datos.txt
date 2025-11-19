@@ -1,0 +1,142 @@
+DROP DATABASE IF EXISTS sistema_bancario;
+CREATE DATABASE IF NOT EXISTS sistema_bancario CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE sistema_bancario;
+
+DROP TABLE IF EXISTS autenticacion;
+DROP TABLE IF EXISTS usuarios;
+
+CREATE TABLE usuarios (
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,                           
+    nombre VARCHAR(70) NOT NULL,                                        
+    apellidos VARCHAR(70) NOT NULL,                                      
+    documento_identidad VARCHAR(20) NOT NULL UNIQUE,                    
+    correo VARCHAR(80) NOT NULL UNIQUE,                                
+    telefono VARCHAR(15),                                                
+    direccion VARCHAR(300),                                              
+    fecha_registro DATE DEFAULT (CURRENT_DATE()),                        
+    rol ENUM('Cliente', 'Administrador') DEFAULT 'Cliente',             
+    usuario VARCHAR(30) NOT NULL UNIQUE,                                
+    password VARCHAR(270) NOT NULL,                                      
+    estado ENUM('Activo','Inactivo','Suspendido') DEFAULT 'Activo'
+) ENGINE=InnoDB;
+
+
+CREATE TABLE autenticacion (
+    id_autenticacion INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    usuario_login VARCHAR(30) NOT NULL,              
+    contrasena_hash VARCHAR(270) NOT NULL,
+    estado_cuenta ENUM('Activo','Inactivo','Bloqueado') DEFAULT 'Activo',
+    intentos_fallidos INT DEFAULT 0,
+    ultimo_acceso DATETIME DEFAULT NULL,
+    token_recuperacion VARCHAR(255) DEFAULT NULL,
+    expiracion_token DATETIME DEFAULT NULL,
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_autenticacion_usuario FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE UNIQUE INDEX ux_autenticacion_usuario_login ON autenticacion(usuario_login);
+
+DROP TABLE IF EXISTS clientes;
+CREATE TABLE clientes (
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT DEFAULT NULL,                                         
+    dui VARCHAR(20) NOT NULL UNIQUE,
+    fecha_apertura DATE DEFAULT (CURRENT_DATE()),
+    aceptacion_terminos TINYINT(1) DEFAULT 0,                            
+    estado ENUM('activo','inactivo','suspendido') DEFAULT 'activo',
+    CONSTRAINT fk_cliente_usuario FOREIGN KEY (id_usuario)
+        REFERENCES usuarios(id_usuario)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+DROP TABLE IF EXISTS cuentas;
+CREATE TABLE cuentas (
+    id_cuenta INT AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT NOT NULL,
+
+    numero_cuenta VARCHAR(34) NOT NULL UNIQUE,
+    tipo_cuenta ENUM('Ahorro','Corriente','Inversion') NOT NULL,
+    tipo_moneda ENUM('USD','EUR','MXN','SVP') NOT NULL,
+
+    saldo DECIMAL(14,2) DEFAULT 0.00,
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+    estado ENUM('Activa','Inactiva','Bloqueada') DEFAULT 'Activa',
+
+    CONSTRAINT fk_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES clientes(id_cliente)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+DROP TABLE IF EXISTS transacciones;
+CREATE TABLE transacciones (
+  Id_Transaccion INT AUTO_INCREMENT PRIMARY KEY,
+  Id_Cuenta INT NOT NULL,
+  Numero_Cuenta INT NOT NULL,
+  Fecha DATETIME DEFAULT CURRENT_TIMESTAMP, 
+  Tipo_Transaccion VARCHAR(20) NOT NULL,
+  Monto DECIMAL(10,2) NOT NULL,
+  Cuenta_Beneficiaria INT,
+  FOREIGN KEY (Id_Cuenta) REFERENCES cuentas(Id_Cuenta)
+) ENGINE=InnoDB;
+
+CREATE INDEX idx_transacciones_cuenta ON transacciones (id_cuenta);
+
+
+
+DROP TABLE IF EXISTS historial_transacciones;
+CREATE TABLE historial_transacciones (
+  Id_Historial INT AUTO_INCREMENT PRIMARY KEY,
+  Id_Transaccion INT,
+  Id_Cuenta INT,
+  Numero_Cuenta INT,
+  Tipo_Transaccion VARCHAR(20),
+  Monto DECIMAL(10,2),
+  Cuenta_Beneficiaria INT,
+  Fecha DATETIME,
+  FOREIGN KEY (Id_Transaccion) REFERENCES transacciones(Id_Transaccion),
+  FOREIGN KEY (Id_Cuenta) REFERENCES cuentas(Id_Cuenta)
+) ENGINE=InnoDB;
+
+DROP TRIGGER IF EXISTS trg_insert_historial_transaccion;
+DELIMITER //
+
+CREATE TRIGGER trg_insert_historial_transaccion
+AFTER INSERT ON transacciones
+FOR EACH ROW
+BEGIN
+  INSERT INTO historial_transacciones (
+    Id_Transaccion,
+    Id_Cuenta,
+    Numero_Cuenta,
+    Tipo_Transaccion,
+    Monto,
+    Cuenta_Beneficiaria,
+    Fecha
+  )
+  VALUES (
+    NEW.Id_Transaccion,
+    NEW.Id_Cuenta,
+    NEW.Numero_Cuenta,
+    NEW.Tipo_Transaccion,
+    NEW.Monto,
+    NEW.Cuenta_Beneficiaria,
+    NEW.Fecha
+  );
+END //
+
+DELIMITER ;
+
+
+SELECT
+    SUM(CASE WHEN Tipo_Transaccion = 'Deposito' THEN 1 ELSE 0 END) AS total_depositos,
+    SUM(CASE WHEN Tipo_Transaccion = 'Retiro' THEN 1 ELSE 0 END) AS total_retiros,
+    SUM(CASE WHEN Tipo_Transaccion = 'Transferencia' THEN 1 ELSE 0 END) AS total_transferencias,
+    SUM(CASE WHEN Tipo_Transaccion = 'Prestamo' THEN 1 ELSE 0 END) AS total_prestamos
+FROM transacciones;
