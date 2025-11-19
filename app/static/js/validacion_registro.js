@@ -103,14 +103,18 @@ $(document).ready(function () {
                 "Errores en el formulario",
                 "Algunos datos no cumplen con el formato requerido."
             );
-        } else if (valido) {
-            mostrarAlerta(
-                "exito",
-                "Registro exitoso",
-                "Todos los campos fueron validados correctamente."
-            );
-            this.submit();
-        }
+} else if (valido) {
+    mostrarAlerta(
+        "exito",
+        "Registro exitoso",
+        "Todos los campos fueron validados correctamente."
+    );
+
+    setTimeout(() => {
+        // ENVÍA EL FORMULARIO AL BACKEND
+        e.target.submit();
+    }, 1200);
+}
 
         // Enfoca el primer error
         if (!valido) {
