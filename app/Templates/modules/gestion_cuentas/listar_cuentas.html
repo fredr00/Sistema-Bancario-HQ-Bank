@@ -1,111 +1,124 @@
-{% extends 'base.html' %}
-{% block title %}Mis Cuentas{% endblock %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Cuentas</title>
 
-{% block styles %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/listar_cuentas.css') }}">
-{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lista_cuentas.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
 
-{% block content %}
+<body>
 
-<div class="container-fluid table-container">
+  <div class="container-fluid table-container">
+    <button type="button" class="btn-volver" aria-label="Volver" href="/" onclick="window.history.back();">
+        <i class="bi bi-arrow-left"></i> Volver
+    </button>
+    <h2>Mis Cuentas</h2>
 
-  <h2>Mis Cuentas</h2>
-
-  <div class="row justify-content-center mt-3 mb-4">
-    <div class="col-12 col-md-6 col-lg-4 position-relative search-container">
-      <i class="bi bi-search"></i>
-      <input type="text" placeholder="Buscar..." id="busquedaCuentas" class="form-control">
+    <!-- BUSCADOR -->
+    <div class="row justify-content-center mt-3 mb-4">
+      <div class="col-12 col-md-6 col-lg-4 position-relative search-container">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Buscar..." id="busquedaCuentas" class="form-control">
+      </div>
     </div>
+
+    <!-- CARDS DE RESUMEN -->
+    <div class="row resumen-container">
+
+      <div class="col-md-3">
+        <div class="resumen-card">
+          <i class="bi bi-card-list"></i>
+          <h4>Total de cuentas</h4>
+          <span>{{ total_cuentas or 0 }}</span>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="resumen-card">
+          <i class="bi bi-check-circle"></i>
+          <h4>Cuentas activas</h4>
+          <span>{{ total_activas or 0 }}</span>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="resumen-card">
+          <i class="bi bi-pause-circle"></i>
+          <h4>Cuentas inactivas</h4>
+          <span>{{ total_inactivas or 0 }}</span>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="resumen-card">
+          <i class="bi bi-cash-coin"></i>
+          <h4>Saldo total</h4>
+          <span>$ {{ saldo_total or 0 }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TABLA -->
+    <table class="table table-hover align-middle">
+      <thead class="table-header-custom">
+        <tr>
+          <th>#</th>
+          <th>Número de cuenta</th>
+          <th>Tipo de cuenta</th>
+          <th>Moneda</th>
+          <th>Saldo</th>
+          <th>Estado</th>
+          <th>Fecha de creación</th>
+        </tr>
+      </thead>
+
+      <tbody id="tablaCuentas">
+        {% for c in cuentas %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ c.numero_cuenta }}</td>
+          <td>{{ c.tipo_cuenta|capitalize }}</td>
+          <td>{{ c.tipo_moneda }}</td>
+          <td>${{ '%.2f'|format(c.saldo) }}</td>
+
+          <td>
+            <span class="badge 
+              {% if c.estado == 'Activa' %}bg-success
+              {% elif c.estado == 'Inactiva' %}bg-secondary
+              {% else %}bg-danger
+              {% endif %}">
+              {{ c.estado }}
+            </span>
+          </td>
+
+          <td>{{ c.fecha_creacion.strftime('%Y-%m-%d') }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="text-center text-muted">
+            No tienes cuentas registradas.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
   </div>
 
-  <div class="row resumen-container">
-    <div class="col-md-3">
-      <div class="resumen-card">
-        <i class="bi bi-card-list"></i>
-        <h4>Total de cuentas</h4>
-        <span>{{ total_cuentas or 0 }}</span>
-      </div>
-    </div>
+  <!-- SCRIPTS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/cuentas.js') }}"></script>
 
-    <div class="col-md-3">
-      <div class="resumen-card">
-        <i class="bi bi-check-circle"></i>
-        <h4>Cuentas activas</h4>
-        <span>{{ total_activas or 0 }}</span>
-      </div>
-    </div>
+  <script>
+    // activar búsqueda
+    initTablaCuentas();
+  </script>
 
-    <div class="col-md-3">
-      <div class="resumen-card">
-        <i class="bi bi-pause-circle"></i>
-        <h4>Cuentas inactivas</h4>
-        <span>{{ total_inactivas or 0 }}</span>
-      </div>
-    </div>
-
-    <div class="col-md-3">
-      <div class="resumen-card">
-        <i class="bi bi-cash-coin"></i>
-        <h4>Saldo total</h4>
-        <span>$ {{ saldo_total or 0 }}</span>
-      </div>
-    </div>
-  </div>
-
-  <table class="table table-hover align-middle">
-    <thead class="table-header-custom">
-      <tr>
-        <th>#</th>
-        <th>Número de cuenta</th>
-        <th>Tipo de cuenta</th>
-        <th>Moneda</th>
-        <th>Saldo</th>
-        <th>Estado</th>
-        <th>Fecha de creación</th>
-      </tr>
-    </thead>
-
-    <tbody id="tablaCuentas">
-      {% for c in cuentas %}
-      <tr>
-        <td>{{ loop.index }}</td>
-        <td>{{ c.numero_cuenta }}</td>
-        <td>{{ c.tipo_cuenta|capitalize }}</td>
-        <td>{{ c.tipo_moneda }}</td>
-        <td>${{ '%.2f'|format(c.saldo) }}</td>
-
-        <td>
-          <span class="badge 
-            {% if c.estado == 'Activa' %}bg-success
-            {% elif c.estado == 'Inactiva' %}bg-secondary
-            {% else %}bg-danger
-            {% endif %}">
-            {{ c.estado }}
-          </span>
-        </td>
-
-        <td>{{ c.fecha_creacion.strftime('%Y-%m-%d') }}</td>
-      </tr>
-      {% else %}
-      <tr>
-        <td colspan="7" class="text-center text-muted">
-          No tienes cuentas registradas.
-        </td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-
-</div>
-
-{% endblock %}
-
-{% block scripts %}
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
-<script src="{{ url_for('static', filename='js/cuentas.js') }}"></script>
-<script>
-  // activa el filtro para la tabla
-  initTablaCuentas();
-</script>
-{% endblock %}
+</body>
+</html>

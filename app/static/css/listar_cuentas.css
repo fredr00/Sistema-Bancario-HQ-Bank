@@ -1,62 +1,117 @@
 /* ==========================================================
-   LISTAR CUENTAS – CLIENTES
-   Basado en la guía de diseño: Poppins + Roboto
+   LISTAR CUENTAS – CLIENTES (Versión refinada según captura)
    ========================================================== */
 
-/* Importación de fuentes oficiales */
+/* Fuentes */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap');
 
-/* ========================
-   ESTILOS GENERALES
-   ======================== */
 body {
     font-family: 'Roboto', sans-serif;
-    background-color: #f8f9fa;
-    padding: 30px;
+    background-color: #f4f5fa;
+    padding: 25px;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
-}
-
-/* ========================
-   CONTENEDOR PRINCIPAL
-   ======================== */
+/* ===================== CONTENEDOR ===================== */
 .table-container {
     background-color: #ffffff;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    overflow-x: auto;
-    max-width: 95vw;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+    max-width: 1100px;
     margin: 0 auto;
 }
 
 h2 {
-    font-weight: 700;
-    font-size: 26px;
-    margin-bottom: 25px;
-    text-align: center;
-}
-
-/* ========================
-   TABLA
-   ======================== */
-table {
-    min-width: 900px;
-    font-family: 'Roboto', sans-serif;
-}
-
-.table th {
     font-family: 'Poppins', sans-serif;
-    font-weight: 600;
+    font-weight: 700;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #111827;
 }
 
-.table th,
-.table td {
-    vertical-align: middle;
+/* ===================== BUSCADOR ===================== */
+.search-container {
+    width: 70%;
+    margin: 0 auto 25px auto;
+    position: relative;
+}
+
+.search-container input {
+    width: 100%;
+    padding: 12px 50px 12px 18px;
+    border-radius: 25px;
+    border: 1px solid #dadce0;
+    background: #fff;
+    font-family: 'Roboto', sans-serif;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.15);
+}
+
+.search-container input:focus {
+    outline: none;
+    border-color: #D4AF37;
+    box-shadow: 0 2px 8px rgba(212,175,55,0.3);
+}
+
+.search-container i {
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 18px;
+}
+
+/* ===================== TARJETAS RESUMEN ===================== */
+.resumen-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 0 10px;
+}
+
+.resumen-container > div {
+    flex: 1;
+}
+
+.resumen-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 15px 5px;
     text-align: center;
-    white-space: nowrap;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    border-left: 4px solid #D4AF37;
+    height: 115px;
+}
+
+.resumen-card i {
+    font-size: 22px;
+    color: #D4AF37;
+}
+
+.resumen-card h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 6px;
+    margin-bottom: 3px;
+    color: #111827;
+}
+
+.resumen-card span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ===================== TABLA ===================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
 }
 
 .table-header-custom {
@@ -64,71 +119,76 @@ table {
     color: #F7FAEF !important;
 }
 
-/* ========================
-   BADGES DE ESTADO
-   ======================== */
+.table th,
+.table td {
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 12px 10px;
+    font-size: 14px;
+}
+
+.table th {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+/* ===================== BADGES ===================== */
 .badge {
     font-family: 'Poppins', sans-serif;
-    font-size: 0.8rem;
     padding: 6px 10px;
     border-radius: 12px;
+    font-size: 0.8rem;
 }
 
-/* ========================
-   TARJETAS RESUMEN
-   ======================== */
-.resumen-container {
-    margin-bottom: 25px;
+/* ===================== ACCIONES ===================== */
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
 }
 
-.resumen-card {
-    background: #ffffff;
-    border-radius: 14px;
-    padding: 18px;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    border-left: 5px solid #D4AF37;
-    height: 120px;
+.btn-accion {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.15s;
 }
 
-.resumen-card i {
-    font-size: 28px;
-    color: #D4AF37;
+.btn-editar { background-color: #16A34A; }
+.btn-ver { background-color: #FACC15; color: #000; }
+.btn-desactivar { background-color: #DC2626; }
+
+.btn-accion:hover {
+    opacity: 0.85;
 }
 
-.resumen-card h4 {
-    font-size: 15px;
-    font-weight: 600;
-    color: #111827;
-}
-
-.resumen-card span {
-    font-size: 20px;
-    font-weight: 700;
-    color: #111827;
-}
-
-/* ========================
-   BUSCADOR
-   ======================== */
-.search-container {
-    transition: width 0.3s ease;
-}
-
-.search-container input {
-    width: 100%;
-    padding: 10px 45px 10px 20px;
-    border-radius: 20px !important;
-    box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
-    font-family: 'Roboto', sans-serif;
-}
-
-.search-container i {
+.btn-volver {
     position: absolute;
-    top: 50%;
-    right: 25px;
-    transform: translateY(-50%);
-    font-size: 20px;
-    color: #555;
-    pointer-events: none;
+    top: 16px;
+    left: 16px;
+    background: none;
+    border: none;
+    color: #374151;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+.btn-volver:hover { 
+    background: rgba(34,40,63,0.04); 
+    color: #D4AF37; 
 }
