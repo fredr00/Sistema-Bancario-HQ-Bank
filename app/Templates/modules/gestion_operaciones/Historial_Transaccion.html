@@ -25,11 +25,17 @@
     </button>
 
     <h2>Historial de Transacción</h2>
+    <div class="d-flex justify-content-center gap-3 mt-3">
+    <button id="btnAnterior" class="btn btn-secondary">Anterior</button>
+    <button id="btnSiguiente" class="btn btn-secondary">Siguiente</button>
+</div>
+
 
     <!-- Buscador -->
     <div class="row justify-content-center mt-3 mb-4">
       <div class="col-12 col-md-6 col-lg-4 position-relative search-container">
           <i class="bi bi-search" id="btnBuscar" style="cursor:pointer;"></i>
+
           <input type="text" placeholder="Buscar por número de cuenta o tipo..." id="busquedaUsuarios">
       </div>
     </div>
@@ -95,7 +101,8 @@
             </tr>
         </thead>
 
-        <tbody>
+        <tbody id="tablaResultados">
+
             {% for t in transacciones %}
             <tr>
                 <td>{{ t.Id_Transaccion }}</td>

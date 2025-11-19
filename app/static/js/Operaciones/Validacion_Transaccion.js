@@ -92,7 +92,7 @@ $(document).ready(function () {
       .then(respuesta => {
         if (respuesta.status === "ok") {
           mostrarAlerta("exito", "Registro exitoso", "La transacción se guardó correctamente.");
-          $("#formRetiro")[0].reset(); // limpiar formulario
+          $("#formRetiro")[0].reset(); 
         } else {
           mostrarAlerta("error", "Error al guardar", respuesta.mensaje);
         }
@@ -107,7 +107,7 @@ $(document).ready(function () {
     }
   });
 
-  // Tooltip del campo cuenta
+  
   $("#cuenta").on("focus", function () {
     const tooltip = $('<div class="tooltip-mensaje">Formato: Solo números (8 a 12 dígitos)</div>');
     $(this).parent().append(tooltip);
