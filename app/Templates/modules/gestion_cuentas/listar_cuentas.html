@@ -13,10 +13,19 @@
 <body>
 
   <div class="container-fluid table-container">
-    <button type="button" class="btn-volver" aria-label="Volver" href="/" onclick="window.history.back();">
-        <i class="bi bi-arrow-left"></i> Volver
+
+    <button type="button" class="btn-volver" aria-label="Volver" onclick="window.history.back();">
+      <i class="bi bi-arrow-left"></i> Volver
     </button>
+
     <h2>Mis Cuentas</h2>
+
+    <!-- BOTÓN NUEVA CUENTA -->
+    <div class="text-end mb-3">
+      <a href="{{ url_for('main.registrar_cuentas') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Nueva cuenta
+      </a>
+    </div>
 
     <!-- BUSCADOR -->
     <div class="row justify-content-center mt-3 mb-4">
@@ -57,7 +66,7 @@
         <div class="resumen-card">
           <i class="bi bi-cash-coin"></i>
           <h4>Saldo total</h4>
-          <span>$ {{ saldo_total or 0 }}</span>
+          <span>$ {{ '%.2f'|format(saldo_total or 0) }}</span>
         </div>
       </div>
 
@@ -74,6 +83,7 @@
           <th>Saldo</th>
           <th>Estado</th>
           <th>Fecha de creación</th>
+          <th>Acciones</th>
         </tr>
       </thead>
 
@@ -97,10 +107,17 @@
           </td>
 
           <td>{{ c.fecha_creacion.strftime('%Y-%m-%d') }}</td>
+
+          <td>
+            <a href="{{ url_for('main.editar_cuentas', cuenta_id=c.id_cuenta) }}"
+               class="btn btn-sm btn-warning" title="Editar">
+              <i class="bi bi-pencil-square"></i>
+            </a>
+          </td>
         </tr>
         {% else %}
         <tr>
-          <td colspan="7" class="text-center text-muted">
+          <td colspan="8" class="text-center text-muted">
             No tienes cuentas registradas.
           </td>
         </tr>
@@ -116,8 +133,10 @@
   <script src="{{ url_for('static', filename='js/cuentas.js') }}"></script>
 
   <script>
-    // activar búsqueda
-    initTablaCuentas();
+    // activar búsqueda (debes tener esta función en cuentas.js)
+    if (typeof initTablaCuentas === 'function') {
+      initTablaCuentas();
+    }
   </script>
 
 </body>

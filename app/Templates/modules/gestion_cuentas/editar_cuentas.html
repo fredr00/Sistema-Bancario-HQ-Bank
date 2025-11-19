@@ -32,16 +32,15 @@
 
       <!-- ===================== CLIENTE ===================== -->
       <div class="seccion">
-
         <div class="seccion-header"><h3 class="seccion-titulo">Cliente</h3></div>
 
         <div class="input-icon float-label">
           <i class="bi bi-person-circle"></i>
           <select id="id_cliente" name="id_cliente" class="form-select" required>
             {% for c in clientes %}
-            <option value="{{ c.id_cliente }}"
-              {% if c.id_cliente == cuenta.id_cliente %}selected{% endif %}>
-              {{ c.nombre }} {{ c.apellido }}
+            <option value="{{ c.id_usuario }}"
+              {% if c.id_usuario == cuenta.id_cliente %}selected{% endif %}>
+              {{ c.nombre }} {{ c.apellidos }}
             </option>
             {% endfor %}
           </select>
@@ -54,12 +53,10 @@
                  placeholder=" " value="{{ cuenta.numero_cuenta }}" required>
           <label for="numero_cuenta">Número de cuenta</label>
         </div>
-
       </div>
 
       <!-- ===================== DATOS DE LA CUENTA ===================== -->
       <div class="seccion">
-
         <div class="seccion-header"><h3 class="seccion-titulo">Datos de la cuenta</h3></div>
 
         <div class="input-icon float-label">
@@ -89,20 +86,18 @@
                  placeholder=" " value="{{ cuenta.saldo }}" required>
           <label for="saldo">Saldo</label>
         </div>
-
       </div>
 
       <!-- ===================== ESTADO ===================== -->
       <div class="seccion">
-
         <div class="seccion-header"><h3 class="seccion-titulo">Estado</h3></div>
 
         <div class="input-icon float-label">
           <i class="bi bi-flag"></i>
           <select id="estado" name="estado" class="form-select" required>
-            <option value="Activa"     {% if cuenta.estado=='Activa' %}selected{% endif %}>Activa</option>
-            <option value="Inactiva"   {% if cuenta.estado=='Inactiva' %}selected{% endif %}>Inactiva</option>
-            <option value="Bloqueada"  {% if cuenta.estado=='Bloqueada' %}selected{% endif %}>Bloqueada</option>
+            <option value="Activa"    {% if cuenta.estado=='Activa' %}selected{% endif %}>Activa</option>
+            <option value="Inactiva"  {% if cuenta.estado=='Inactiva' %}selected{% endif %}>Inactiva</option>
+            <option value="Bloqueada" {% if cuenta.estado=='Bloqueada' %}selected{% endif %}>Bloqueada</option>
           </select>
           <label for="estado">Estado</label>
         </div>
@@ -112,7 +107,6 @@
           <input type="text" value="{{ cuenta.fecha_creacion.strftime('%Y-%m-%d') }}" readonly>
           <label>Fecha de creación</label>
         </div>
-
       </div>
 
       <!-- BOTÓN -->
