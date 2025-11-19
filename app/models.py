@@ -24,6 +24,47 @@ from app import db
 from datetime import datetime
 
 
+# ==========================================
+#   MODELO: CUENTAS
+# ==========================================
+
+class Cuenta(db.Model):
+    __tablename__ = "cuentas"
+
+    id_cuenta = db.Column(db.Integer, primary_key=True, autoincrement=True)
+
+    # FK -> usuarios.id_usuario
+    id_cliente = db.Column(db.Integer, db.ForeignKey("usuarios.id_usuario"), nullable=False)
+
+    numero_cuenta = db.Column(db.String(34), unique=True, nullable=False)
+
+    tipo_cuenta = db.Column(
+        db.Enum("Ahorro", "Corriente", "Inversion", name="tipo_cuenta_enum"),
+        nullable=False,
+        default="Ahorro"
+    )
+
+    tipo_moneda = db.Column(
+        db.Enum("USD", "EUR", "MXN", "SVP", name="tipo_moneda_enum"),
+        nullable=False,
+        default="USD"
+    )
+
+    saldo = db.Column(db.Float, nullable=False, default=0.0)
+
+    estado = db.Column(
+        db.Enum("Activa", "Inactiva", "Bloqueada", name="estado_cuenta_enum"),
+        nullable=False,
+        default="Activa"
+    )
+
+    fecha_creacion = db.Column(db.DateTime, default=datetime.utcnow)
+
+    # RELACIÓN INVERTIDA → UN USUARIO TIENE MUCHAS CUENTAS
+    cliente = db.relationship("Usuario", backref="cuentas", lazy=True)
+
+    def __repr__(self):
+        return f"<Cuenta {self.numero_cuenta}>"
 
 
 

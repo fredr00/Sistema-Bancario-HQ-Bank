@@ -186,13 +186,110 @@ def autentificacion():
     """Ruta de autentificación"""
     return render_template('modules/loggeo/login.html', title='Autentificación')
 
-@bp.route('/listar')
-def listar_cuentas():
-    return render_template('modules/gestion_cuentas/listar_cuentas.html', title='Listar cuentas')
+# ======================================
+#        GESTIÓN DE CUENTAS (REAL)
+# ======================================
 
-@bp.route('/gestion_cuentas/editar/<int:cuenta_id>')
-def editar_cuentas(cuenta_id):
-    return render_template('modules/gestion_cuentas/editar_cuentas.html', title='Editar cuenta', cuenta_id=cuenta_id)
+from app.models import Cuenta, Usuario
+
+# LISTAR CUENTAS
+@bp.route('/cuentas')
+def cuentas_listar():
+
+    cuentas = Cuenta.query.join(Usuario).all()
+
+    total_cuentas = len(cuentas)
+    total_activas = len([c for c in cuentas if c.estado == 'Activa'])
+    total_inactivas = len([c for c in cuentas if c.estado == 'Inactiva'])
+    saldo_total = sum(c.saldo for c in cuentas)
+
+    return render_template(
+        'modules/gestion_cuentas/listar_cuentas.html',
+        title='Listar cuentas',
+        cuentas=cuentas,
+        total_cuentas=total_cuentas,
+        total_activas=total_activas,
+        total_inactivas=total_inactivas,
+        saldo_total=saldo_total
+    )
+
+# FORMULARIO REGISTRO
+@bp.route('/cuentas/registrar', methods=['GET'])
+def cuentas_registrar():
+
+    clientes = Usuario.query.filter_by(rol="Cliente").all()
+
+    return render_template(
+        'modules/gestion_cuentas/registrar_cuentas.html',
+        title='Registrar cuenta',
+        clientes=clientes
+    )
+
+# PROCESAR REGISTRO
+@bp.route('/cuentas/registrar', methods=['POST'])
+def cuentas_registrar_post():
+
+    id_cliente = request.form.get('id_cliente')
+    numero_cuenta = request.form.get('numero_cuenta')
+    tipo_cuenta = request.form.get('tipo_cuenta')
+    tipo_moneda = request.form.get('tipo_moneda')
+    saldo = request.form.get('saldo')
+    estado = request.form.get('estado')
+
+    nueva = Cuenta(
+        id_cliente=id_cliente,
+        numero_cuenta=numero_cuenta,
+        tipo_cuenta=tipo_cuenta,
+        tipo_moneda=tipo_moneda,
+        saldo=saldo,
+        estado=estado
+    )
+
+    try:
+        db.session.add(nueva)
+        db.session.commit()
+        flash("Cuenta registrada correctamente.", "success")
+    except IntegrityError:
+        db.session.rollback()
+        flash("Ese número de cuenta ya existe.", "danger")
+
+    return redirect(url_for('main.cuentas_listar'))
+
+# FORMULARIO EDITAR
+@bp.route('/cuentas/editar/<int:cuenta_id>', methods=['GET'])
+def cuentas_editar(cuenta_id):
+
+    cuenta = Cuenta.query.get_or_404(cuenta_id)
+    clientes = Usuario.query.filter_by(rol="Cliente").all()
+
+    return render_template(
+        'modules/gestion_cuentas/editar_cuentas.html',
+        title='Editar cuenta',
+        cuenta=cuenta,
+        clientes=clientes
+    )
+
+# PROCESAR EDICIÓN
+@bp.route('/cuentas/editar/<int:cuenta_id>', methods=['POST'])
+def cuentas_editar_post(cuenta_id):
+
+    cuenta = Cuenta.query.get_or_404(cuenta_id)
+
+    cuenta.id_cliente = request.form.get('id_cliente')
+    cuenta.numero_cuenta = request.form.get('numero_cuenta')
+    cuenta.tipo_cuenta = request.form.get('tipo_cuenta')
+    cuenta.tipo_moneda = request.form.get('tipo_moneda')
+    cuenta.saldo = request.form.get('saldo')
+    cuenta.estado = request.form.get('estado')
+
+    try:
+        db.session.commit()
+        flash("Cuenta actualizada correctamente.", "success")
+    except IntegrityError:
+        db.session.rollback()
+        flash("Error: ese número de cuenta ya está en uso.", "danger")
+
+    return redirect(url_for('main.cuentas_listar'))
 
 
 

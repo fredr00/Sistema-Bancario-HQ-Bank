@@ -16,7 +16,7 @@ class Config:
 
     SQLALCHEMY_DATABASE_URI = os.getenv(
         "DATABASE_URL",
-        "mysql+pymysql://root:roothq@localhost:3306/sistema_bancario"
+        "mysql+pymysql://root:Root@localhost:3307/sistema_bancario"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
