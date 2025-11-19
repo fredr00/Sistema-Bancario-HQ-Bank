@@ -12,7 +12,8 @@
 
 <body>
 
-  <a href="{{ url_for('main.listar_cuentas') }}" class="btn-volver">
+  <!-- 🔹 BOTÓN VOLVER (CORREGIDO) -->
+  <a href="{{ url_for('main.index') }}" class="btn-volver">
     <i class="fas fa-arrow-left"></i>
   </a>
 
@@ -21,38 +22,35 @@
     <form class="form-usuario needs-validation"
           id="formRegistroCuenta"
           method="POST"
-          action="{{ url_for('main.registrar_cuentas') }}"
+          action="{{ url_for('main.procesar_registro_cuenta') }}"
           novalidate>
 
-      <div class="icono-usuario">
-        <i class="bi bi-bank2"></i>
-      </div>
+      <div class="icono-usuario"><i class="bi bi-bank2"></i></div>
 
       <h2 class="titulo">Registrar Nueva Cuenta</h2>
 
       <!-- ===================== CLIENTE ===================== -->
       <div class="seccion">
-        <div class="seccion-header">
-          <h3 class="seccion-titulo">Cliente</h3>
-        </div>
+        <div class="seccion-header"><h3 class="seccion-titulo">Cliente</h3></div>
 
         <div class="input-icon float-label">
           <i class="bi bi-person-badge"></i>
+
+          <!-- 🔹 CLIENTES REALES CARGADOS DESDE LA BD -->
           <select id="id_cliente" name="id_cliente" class="form-select" required>
             <option value=""></option>
             {% for c in clientes %}
-            <option value="{{ c.id_usuario }}">{{ c.nombre }} {{ c.apellidos }}</option>
+            <option value="{{ c.id_cliente }}">{{ c.nombre }} {{ c.apellido }}</option>
             {% endfor %}
           </select>
+
           <label for="id_cliente">Cliente</label>
         </div>
       </div>
 
       <!-- ===================== DATOS DE LA CUENTA ===================== -->
       <div class="seccion">
-        <div class="seccion-header">
-          <h3 class="seccion-titulo">Datos de la cuenta</h3>
-        </div>
+        <div class="seccion-header"><h3 class="seccion-titulo">Datos de la cuenta</h3></div>
 
         <div class="input-icon float-label">
           <i class="bi bi-credit-card"></i>
@@ -92,9 +90,7 @@
 
       <!-- ===================== ESTADO ===================== -->
       <div class="seccion">
-        <div class="seccion-header">
-          <h3 class="seccion-titulo">Estado</h3>
-        </div>
+        <div class="seccion-header"><h3 class="seccion-titulo">Estado</h3></div>
 
         <div class="input-icon float-label">
           <i class="bi bi-flag"></i>
@@ -116,11 +112,6 @@
     </form>
 
   </div>
-
-  <!-- ===================== SCRIPTS ===================== -->
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="{{ url_for('static', filename='js/alertas.js') }}"></script>
-  <script src="{{ url_for('static', filename='js/cuentas.js') }}"></script>
 
 </body>
 </html>
