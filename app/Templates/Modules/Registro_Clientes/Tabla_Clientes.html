@@ -20,7 +20,7 @@
 <body>
 
   <div class="container-fluid table-container">
-    <button type="button" class="btn-volver" aria-label="Volver" href="/" onclick="window.history.back();">
+    <button type="button" class="btn-volver" aria-label="Volver" onclick="window.history.back();">
         <i class="bi bi-arrow-left"></i> Volver
     </button>
     <h2>Lista de Clientes</h2>
@@ -28,11 +28,9 @@
       <thead class="table-header-custom">
         <tr>
           <th>#</th>
+          <th>ID Cliente</th>
           <th>ID Usuario</th>
           <th>DUI</th>
-          <th>Tipo de Cuenta</th>
-          <th>Saldo Inicial</th>
-          <th>Tipo de Moneda</th>
           <th>Fecha de Apertura</th>
           <th>Aceptación de Términos</th>
           <th>Estado</th>
@@ -42,11 +40,9 @@
       <tbody>
         <tr>
           <th scope="row">1</th>
+          <td>1</td>
           <td>5</td>
           <td>01234567-8</td>
-          <td>Ahorro</td>
-          <td>$250.00</td>
-          <td>USD</td>
           <td>2025-11-08</td>
           <td><span class="badge bg-success">Aceptado</span></td>
           <td><span class="badge bg-success">Activo</span></td>
@@ -67,11 +63,9 @@
 
         <tr>
           <th scope="row">2</th>
+          <td>2</td>
           <td>8</td>
           <td>98765432-1</td>
-          <td>Corriente</td>
-          <td>$1,200.50</td>
-          <td>EUR</td>
           <td>2025-10-15</td>
           <td><span class="badge bg-danger">No aceptado</span></td>
           <td><span class="badge bg-secondary">Inactivo</span></td>
@@ -93,10 +87,8 @@
         <tr>
           <th scope="row">3</th>
           <td>3</td>
+          <td>3</td>
           <td>45678901-2</td>
-          <td>Inversión</td>
-          <td>$5,000.00</td>
-          <td>MXN</td>
           <td>2025-09-20</td>
           <td><span class="badge bg-success">Aceptado</span></td>
           <td><span class="badge bg-warning text-dark">Suspendido</span></td>
